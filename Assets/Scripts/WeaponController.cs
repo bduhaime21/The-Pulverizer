@@ -1,0 +1,232 @@
+using System.Collections;
+using UnityEngine;
+using TMPro;
+
+public class WeaponController : MonoBehaviour
+{
+    [Header("References")]
+    public Transform BulletSpawn;       // spawn location for bullet
+    public GameObject BulletPrefab;     // bullet object prefab
+    public AudioManager AudioManager;   // REF to play sound effects for guns
+    public WeaponOffset Offset;         // REF to adjust gun positions for ADS and hipfire
+
+    [Header("General")]
+    public FiringMode CurrentShootingMode;      // firing mode of the gun
+    public int MagazineSize;                    // gun's magazine size + 1 for the chamber
+    public int AmmoReserveSize;                 // ammo size in the ammo reserve
+    public float FireRate;                      // how fast the gun can fire
+    public float ReloadTime = 1.5f;             // how long it takes to reload
+    public bool IsAiming = false;               // if the player is ADS
+
+    [Tooltip("Private")]
+    private int CurrentAmmo;            // amount ready to be fired
+    private int CurrentAmmoReserve;     // amount in the ammo reserve
+
+    [Header("Bullet")]
+    public int BulletsPerBurst = 3;     // amount for each burst
+    [Tooltip("Private")]
+    private int BurstBulletsLeft;       // amount left for the burst
+
+    [Header("UI")]
+    public HUDManager HUD;      // REF for UI changes
+
+    [Tooltip("Private")]
+    private bool IsReloading = false;       // if player reloading
+    private bool AllowReset = true;         // if allowed to shoot again
+    private bool IsShooting;                // if currently shooting
+    private bool ReadyToFire;               // if ready to fire
+
+    // firing mode for the gun
+    public enum FiringMode
+    {
+        Single,
+        Burst,
+        Auto,
+        Spread
+    }
+
+    // when being loaded
+    void Awake()
+    {
+
+        // so the player can fire
+        ReadyToFire = true;
+        // set burst left to starting amount
+        BurstBulletsLeft = BulletsPerBurst;
+        // set HUD reference
+        HUD = HUDManager.Instance;
+    }
+
+    // start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        // fill current ammo to starting magazine size + 1 for the chamber
+        CurrentAmmo = MagazineSize + 1;
+        CurrentAmmoReserve = AmmoReserveSize;
+
+        // Set current ammo text
+        UpdateCurrentAmmoUI(CurrentAmmo);
+        SetAmmoPoolUI(AmmoReserveSize);
+        Debug.Log("Initital ammo: " + CurrentAmmo);
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (CurrentShootingMode == FiringMode.Auto)
+        {
+            IsShooting = Input.GetButton("Fire");
+        }
+        else if (CurrentShootingMode == FiringMode.Single ||
+                CurrentShootingMode == FiringMode.Burst)
+        {
+            IsShooting = Input.GetButtonDown("Fire");
+        }
+
+        if (ReadyToFire && IsShooting && !IsReloading)
+        {
+            BurstBulletsLeft = BulletsPerBurst;
+            FireWeapon();
+        }
+
+        // When reload button is pressed and not reloading | the current ammo is less than magazine size
+        if (Input.GetButtonDown("Reload") && !IsReloading && CurrentAmmo < MagazineSize)
+        {
+            if (CurrentAmmoReserve != 0)
+            {
+                // Start reload Enum
+                StartCoroutine(Reload(ReloadTime));
+            }
+
+            // Play empty ammo audio
+
+        }
+
+        // When aiming button is held down
+        if (Input.GetButton("Aim"))
+        {
+            IsAiming = true;
+        }  // When aiming button is released
+        else if (Input.GetButtonUp("Aim"))
+        {
+            IsAiming = false;
+        }
+    }
+    
+    // Fire projectile
+    void FireWeapon()
+    {
+        // Set false so player can not shoot all at the same time
+        ReadyToFire = false;
+
+        if (CurrentAmmo == 0 && !IsReloading)
+        {
+            // Play empty mag sound
+            StartCoroutine(DelayForSeconds(0.2f));
+            AudioManager.Play("Dry fire");
+            Invoke(nameof(ResetShot), FireRate);
+            return; // Exit function to not spawn the bullet
+        }
+
+        // Spawn bullet
+        GameObject projectile = Instantiate(BulletPrefab, BulletSpawn.position, BulletSpawn.rotation);
+        AudioManager.Play("Fire");  // Play fire audio
+
+        // Unparent object
+        projectile.transform.SetParent(null);
+
+        // Check if done firing
+        if (AllowReset)
+        {
+            Invoke(nameof(ResetShot), FireRate);
+            AllowReset = false;
+        }
+
+        // If burst mode is current firing mode and the burst has enough ammo left
+        if (CurrentShootingMode == FiringMode.Burst && BurstBulletsLeft > 1)
+        {
+            // Decerment the burst bullet amount
+            BurstBulletsLeft--;
+            // Fire the weapon again
+            Invoke(nameof(FireWeapon), FireRate);
+        }
+
+        // Decrement current ammo
+        CurrentAmmo--;
+        // Update the HUD for the ammo
+        UpdateCurrentAmmoUI(CurrentAmmo);
+    }
+
+    // Reloading for long the reload time is set for
+    IEnumerator Reload(float reloadTime)
+    {
+        IsReloading = true;
+        ReadyToFire = false;
+
+        AudioManager.Play("Mag unload");
+        UpdateCurrentAmmoUI(0);
+
+        if (CurrentAmmoReserve >= MagazineSize)
+        {
+            UpdateAmmoPoolUI(MagazineSize);
+            CurrentAmmo = MagazineSize;
+        }
+        else if (CurrentAmmoReserve < MagazineSize)
+        {
+            CurrentAmmo = CurrentAmmoReserve;
+            UpdateAmmoPoolUI(CurrentAmmoReserve);
+        }
+
+        yield return new WaitForSeconds(reloadTime);
+        AudioManager.Play("Mag insert");
+        UpdateCurrentAmmoUI(CurrentAmmo);
+
+        yield return new WaitForSeconds(0.5f);
+        AudioManager.Play("Chamber slide");
+        yield return new WaitForSeconds(0.8f);
+        ReadyToFire = true;
+        IsReloading = false;
+    }
+    
+    // Wait for how many seconds
+    IEnumerator DelayForSeconds(float delayTime)
+    {
+        yield return new WaitForSeconds(delayTime);
+    }
+
+    // Allow the player to fire
+    private void ResetShot()
+    {
+        ReadyToFire = true;
+        AllowReset = true;
+    }
+
+    // Update current ammo text inside HUD
+    void UpdateCurrentAmmoUI(int currentAmmo)
+    {
+        if (HUDManager.Instance != null)
+        {
+            HUDManager.Instance.UpdateCurrentAmmoHUD(currentAmmo);
+        }
+    }
+
+    // Update ammo pool text inside HUD
+    void UpdateAmmoPoolUI(int ammoPoolChange)
+    {
+
+        if (HUDManager.Instance != null)
+        {
+            CurrentAmmoReserve -= ammoPoolChange;
+            HUDManager.Instance.UpdateAmmoPoolHUD(CurrentAmmoReserve);
+        }
+    }
+
+    // Update starting ammo pool text inside HUD
+    void SetAmmoPoolUI(int maxAmmoPool)
+    {
+        if (HUDManager.Instance != null)
+        {
+            HUDManager.Instance.SetAmmoPoolHUD(maxAmmoPool);
+        }
+    }
+}
