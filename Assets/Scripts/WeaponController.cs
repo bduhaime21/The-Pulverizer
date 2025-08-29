@@ -5,7 +5,7 @@ using TMPro;
 public class WeaponController : MonoBehaviour
 {
     [Header("References")]
-    public Transform BulletSpawn;       // spawn location for bullet
+    public Transform[] BulletSpawns;    // spawn location for bullet
     public GameObject BulletPrefab;     // bullet object prefab
     public AudioManager AudioManager;   // REF to play sound effects for guns
     public WeaponOffset Offset;         // REF to adjust gun positions for ADS and hipfire
@@ -16,7 +16,6 @@ public class WeaponController : MonoBehaviour
     public int AmmoReserveSize;                 // ammo size in the ammo reserve
     public float FireRate;                      // how fast the gun can fire
     public float ReloadTime = 1.5f;             // how long it takes to reload
-    public bool IsAiming = false;               // if the player is ADS
 
     [Tooltip("Private")]
     private int CurrentAmmo;            // amount ready to be fired
@@ -24,8 +23,10 @@ public class WeaponController : MonoBehaviour
 
     [Header("Bullet")]
     public int BulletsPerBurst = 3;     // amount for each burst
+    public int BulletsPerSpread = 5;    // amount for each spread
     [Tooltip("Private")]
     private int BurstBulletsLeft;       // amount left for the burst
+
 
     [Header("UI")]
     public HUDManager HUD;      // REF for UI changes
@@ -48,7 +49,6 @@ public class WeaponController : MonoBehaviour
     // when being loaded
     void Awake()
     {
-
         // so the player can fire
         ReadyToFire = true;
         // set burst left to starting amount
@@ -78,7 +78,8 @@ public class WeaponController : MonoBehaviour
             IsShooting = Input.GetButton("Fire");
         }
         else if (CurrentShootingMode == FiringMode.Single ||
-                CurrentShootingMode == FiringMode.Burst)
+                CurrentShootingMode == FiringMode.Burst ||
+                CurrentShootingMode == FiringMode.Spread)
         {
             IsShooting = Input.GetButtonDown("Fire");
         }
@@ -101,16 +102,6 @@ public class WeaponController : MonoBehaviour
             // Play empty ammo audio
 
         }
-
-        // When aiming button is held down
-        if (Input.GetButton("Aim"))
-        {
-            IsAiming = true;
-        }  // When aiming button is released
-        else if (Input.GetButtonUp("Aim"))
-        {
-            IsAiming = false;
-        }
     }
     
     // Fire projectile
@@ -128,12 +119,24 @@ public class WeaponController : MonoBehaviour
             return; // Exit function to not spawn the bullet
         }
 
-        // Spawn bullet
-        GameObject projectile = Instantiate(BulletPrefab, BulletSpawn.position, BulletSpawn.rotation);
-        AudioManager.Play("Fire");  // Play fire audio
+        if (CurrentShootingMode != FiringMode.Spread)
+        {
+            // Spawn bullet
+            GameObject projectile = Instantiate(BulletPrefab, BulletSpawns[0].position, BulletSpawns[0].rotation);
+            AudioManager.Play("Fire");  // Play fire audio
+            projectile.transform.SetParent(null);   // Unparent object
+        }
+        else
+        {
+            AudioManager.Play("Fire");  // Play fire audio
 
-        // Unparent object
-        projectile.transform.SetParent(null);
+            for (int SpreadIndex = 0; SpreadIndex < BulletSpawns.Length - 1; SpreadIndex++)
+            {
+                // Spawn bullet
+                GameObject projectile = Instantiate(BulletPrefab, BulletSpawns[SpreadIndex].position, BulletSpawns[SpreadIndex].rotation);
+                projectile.transform.SetParent(null);   // Unparent object
+            }
+        }
 
         // Check if done firing
         if (AllowReset)
@@ -150,7 +153,7 @@ public class WeaponController : MonoBehaviour
             // Fire the weapon again
             Invoke(nameof(FireWeapon), FireRate);
         }
-
+        
         // Decrement current ammo
         CurrentAmmo--;
         // Update the HUD for the ammo
@@ -178,6 +181,7 @@ public class WeaponController : MonoBehaviour
         }
 
         yield return new WaitForSeconds(reloadTime);
+
         AudioManager.Play("Mag insert");
         UpdateCurrentAmmoUI(CurrentAmmo);
 

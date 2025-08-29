@@ -1,11 +1,10 @@
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem.XR;
 
 public class PlayerController : MonoBehaviour
 {
     [Header("References")]
     public CharacterController playerController;
+    public GameManager GameManager;
     public Transform groundCheck;
     public LayerMask groundMask;
 
@@ -45,6 +44,11 @@ public class PlayerController : MonoBehaviour
         inputHorizontal = Input.GetAxis("Horizontal");
         inputVertical = Input.GetAxis("Vertical");
 
+        if (Input.GetKeyDown("escape"))
+        {
+            GameManager.Pause();
+        }
+
         HandleCharacterMovement();
     }
 
@@ -52,7 +56,7 @@ public class PlayerController : MonoBehaviour
     {
         Vector3 move = transform.right * inputHorizontal + transform.forward * inputVertical;
 
-        playerController.Move(move * groundSpeed * Time.deltaTime);
+        playerController.Move(groundSpeed * Time.deltaTime * move);
 
         if (Input.GetButtonDown("Jump") && isGrounded)
         {

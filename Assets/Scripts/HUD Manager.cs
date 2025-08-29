@@ -5,6 +5,9 @@ public class HUDManager : MonoBehaviour
 {
     public static HUDManager Instance { get; private set; }
 
+    [Header("Refernces")]
+    public GameObject PlayerHUD;
+
     [Header("Score")]
     public TextMeshProUGUI TextCurrentScore;
     [Header("Wave")]
@@ -27,6 +30,7 @@ public class HUDManager : MonoBehaviour
         }
 
         Instance = this;
+        PlayerHUD.SetActive(true);
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

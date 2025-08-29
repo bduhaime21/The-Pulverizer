@@ -7,9 +7,10 @@ public class WeaponSocketADS : MonoBehaviour
     public Transform HipfirePos;  // Hipfire position
     public Transform AimingPos;   // ADS position
     public Transform CurrentPos;  // Starting position
+    public bool IsAiming;
 
     [Header("General")]
-    public float AimSpeed = 6f;    // ADS speed
+    public float AimSpeed = 4f;    // ADS speed
 
     [Tooltip("Private")]
     private Vector3 OffsetPos;
@@ -36,6 +37,7 @@ public class WeaponSocketADS : MonoBehaviour
         }
 
         CurrentPos = HipfirePos;
+        IsAiming = false;
     }
 
     private void Start()
@@ -59,21 +61,34 @@ public class WeaponSocketADS : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Vector3 targetPos;
+        Quaternion targetRot;
+
         // Aiming
         if (Input.GetButtonDown("Aim"))
         {
             CurrentPos = AimingPos;
-            
+            IsAiming = true;
         }
         // Returning to hipfire
         else if (Input.GetButtonUp("Aim"))
         {
             CurrentPos = HipfirePos;
+            IsAiming = false;
         }
-
-        // Convert local offset into world space relative to CurrentTarget
-        Vector3 targetPos = CurrentPos.TransformPoint(OffsetPos);
-        Quaternion targetRot = CurrentPos.rotation * Quaternion.Euler(OffsetRot);
+        
+        if (IsAiming == true)
+        {
+            // set target position/rotation and the offset location
+            targetPos = CurrentPos.TransformPoint(OffsetPos);
+            targetRot = CurrentPos.rotation * Quaternion.Euler(OffsetRot);
+        }
+        else
+        {
+            // set target position/rotation back to normal by setting offset to 0
+            targetPos = CurrentPos.TransformPoint(0f,0f,0f);
+            targetRot = CurrentPos.rotation * Quaternion.Euler(0f,0f,0f);
+        }
 
         Gun.position = Vector3.Lerp(Gun.position, targetPos, Time.deltaTime * AimSpeed);
         Gun.rotation = Quaternion.Slerp(Gun.rotation, targetRot, Time.deltaTime * AimSpeed);

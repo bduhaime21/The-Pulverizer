@@ -1,5 +1,67 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &38164094893821623
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1339265536441354490}
+  m_Layer: 10
+  m_Name: Bullet Spawnpoint (6)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1339265536441354490
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 38164094893821623}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -0.6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3508143530561572696}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+--- !u!1 &668641086877788418
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6534520482666451933}
+  m_Layer: 10
+  m_Name: Bullet Spawnpoint (4)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6534520482666451933
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 668641086877788418}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.99939084, z: -0, w: -0.034899402}
+  m_LocalPosition: {x: 0, y: 0, z: -0.6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3508143530561572696}
+  m_LocalEulerAnglesHint: {x: 0, y: 184, z: 0}
 --- !u!1 &919299208875982044
 GameObject:
   m_ObjectHideFlags: 0
@@ -282,13 +344,75 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1119384151155968987}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
+  m_LocalRotation: {x: -0, y: 0.99995404, z: 0.009595471, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: -0.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3508143530561572696}
-  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+  m_LocalEulerAnglesHint: {x: -1.1, y: 180, z: 0}
+--- !u!1 &2460927472143857328
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1362728688582405460}
+  m_Layer: 10
+  m_Name: Bullet Spawnpoint (5)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1362728688582405460
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2460927472143857328}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.99939084, z: 0, w: -0.034899402}
+  m_LocalPosition: {x: 0, y: 0, z: -0.6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3508143530561572696}
+  m_LocalEulerAnglesHint: {x: 0, y: -184, z: 0}
+--- !u!1 &3434449791061700981
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2413083984135847584}
+  m_Layer: 10
+  m_Name: Bullet Spawnpoint (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2413083984135847584
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3434449791061700981}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.00015703806, y: 0.9998235, z: -0.016038023, w: 0.009789881}
+  m_LocalPosition: {x: -5.0764555e-14, y: -4.5410598e-10, z: -0.60020006}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3508143530561572696}
+  m_LocalEulerAnglesHint: {x: 1.838, y: 178.878, z: 0}
 --- !u!1 &4916094074177627981
 GameObject:
   m_ObjectHideFlags: 0
@@ -358,6 +482,11 @@ Transform:
   m_Children:
   - {fileID: 4973771958597188651}
   - {fileID: 5444577823814313955}
+  - {fileID: 2413083984135847584}
+  - {fileID: 2659225299129042054}
+  - {fileID: 6534520482666451933}
+  - {fileID: 1362728688582405460}
+  - {fileID: 1339265536441354490}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3285865332904371264
@@ -372,17 +501,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a980f2f25e79fc14486811f277b005ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BulletSpawn: {fileID: 5444577823814313955}
-  BulletPrefab: {fileID: 7562266323820532339, guid: 0dd1591a1f5a3ff48a2b0be3209204f1, type: 3}
+  BulletSpawns:
+  - {fileID: 5444577823814313955}
+  - {fileID: 2413083984135847584}
+  - {fileID: 2659225299129042054}
+  - {fileID: 6534520482666451933}
+  - {fileID: 1362728688582405460}
+  - {fileID: 1339265536441354490}
+  BulletPrefab: {fileID: 7562266323820532339, guid: d3b25824330473a42bf7c2663487f19d, type: 3}
   AudioManager: {fileID: 2966579407191250136}
   Offset: {fileID: 414706556936889408}
   CurrentShootingMode: 3
-  MagazineSize: 7
+  MagazineSize: 8
   AmmoReserveSize: 40
   FireRate: 0.6
   ReloadTime: 1.5
-  IsAiming: 0
   BulletsPerBurst: 3
+  BulletsPerSpread: 5
   HUD: {fileID: 0}
 --- !u!114 &414706556936889408
 MonoBehaviour:
@@ -420,7 +555,7 @@ MonoBehaviour:
     loop: 0
     source: {fileID: 0}
   - name: Mag unload
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 1e409b9571dd426498b1c18b46405582, type: 3}
     volume: 1
     pitch: 1
     loop: 0
@@ -432,7 +567,7 @@ MonoBehaviour:
     loop: 0
     source: {fileID: 0}
   - name: Dry fire
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 8aa43a0523f1f554bb304628ee319680, type: 3}
     volume: 1
     pitch: 1
     loop: 0
@@ -445,14 +580,14 @@ MonoBehaviour:
     source: {fileID: 0}
   - name: Headshot
     clip: {fileID: 8300000, guid: e1bd9a269d2ad514792fc75633be1bdd, type: 3}
-    volume: 1
-    pitch: 1
+    volume: 1.2
+    pitch: 0.8
     loop: 0
     source: {fileID: 0}
   - name: Hit
     clip: {fileID: 8300000, guid: e6a737e61cbfa6b4e8619cd2f8faf73a, type: 3}
-    volume: 1
-    pitch: 1
+    volume: 1.5
+    pitch: 3
     loop: 0
     source: {fileID: 0}
 --- !u!95 &7019232836064579629
@@ -477,3 +612,34 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &7840686965396461494
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2659225299129042054}
+  m_Layer: 10
+  m_Name: Bullet Spawnpoint (3)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2659225299129042054
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7840686965396461494}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.00013996277, y: 0.99983335, z: -0.016038276, w: -0.008725341}
+  m_LocalPosition: {x: 0, y: 0, z: -0.6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3508143530561572696}
+  m_LocalEulerAnglesHint: {x: 1.838, y: 181, z: 0}

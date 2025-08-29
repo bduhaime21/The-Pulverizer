@@ -1643,6 +1643,10 @@ PrefabInstance:
       propertyPath: TextCurrentAmmo
       value: 
       objectReference: {fileID: 512217754}
+    - target: {fileID: 718121899948125453, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
+      propertyPath: GameManager
+      value: 
+      objectReference: {fileID: 1157342426}
     - target: {fileID: 756859218728483371, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
       propertyPath: Gun
       value: 
@@ -1711,6 +1715,10 @@ PrefabInstance:
       propertyPath: TextCurrentAmmo
       value: 
       objectReference: {fileID: 512217754}
+    - target: {fileID: 5391621663569330722, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6049011071611061647, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
       propertyPath: TextAmmoPool
       value: 
@@ -2209,6 +2217,11 @@ Transform:
   - {fileID: 1086954030}
   m_Father: {fileID: 1134486418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &866874561 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3277329761035033610, guid: 52b1d40c7cdd2ea40b26bd6952537d5c, type: 3}
+  m_PrefabInstance: {fileID: 2013696292187674567}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1032753247
 GameObject:
   m_ObjectHideFlags: 0
@@ -2725,6 +2738,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3552b4b7fca358549947947a6245e245, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  PlayerHUD: {fileID: 866874561}
   TextCurrentScore: {fileID: 2013696292187674568}
   TextCurrentWave: {fileID: 2013696292187674569}
   TextCurrentAmmo: {fileID: 512217754}
@@ -5251,13 +5265,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1157342424}
     m_Modifications:
+    - target: {fileID: 2687685131781740602, guid: 52b1d40c7cdd2ea40b26bd6952537d5c, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3277329761035033610, guid: 52b1d40c7cdd2ea40b26bd6952537d5c, type: 3}
       propertyPath: m_Name
       value: HUD
       objectReference: {fileID: 0}
     - target: {fileID: 3277329761035033610, guid: 52b1d40c7cdd2ea40b26bd6952537d5c, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3532660038529408606, guid: 52b1d40c7cdd2ea40b26bd6952537d5c, type: 3}
       propertyPath: m_Pivot.x
@@ -5289,6 +5307,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3532660038529408606, guid: 52b1d40c7cdd2ea40b26bd6952537d5c, type: 3}
       propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3532660038529408606, guid: 52b1d40c7cdd2ea40b26bd6952537d5c, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3532660038529408606, guid: 52b1d40c7cdd2ea40b26bd6952537d5c, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3532660038529408606, guid: 52b1d40c7cdd2ea40b26bd6952537d5c, type: 3}
+      propertyPath: m_LocalScale.z
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3532660038529408606, guid: 52b1d40c7cdd2ea40b26bd6952537d5c, type: 3}
@@ -5349,6 +5379,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6473065408385349633, guid: 52b1d40c7cdd2ea40b26bd6952537d5c, type: 3}
       propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7106229176552889052, guid: 52b1d40c7cdd2ea40b26bd6952537d5c, type: 3}
+      propertyPath: m_RenderMode
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7106229176552889052, guid: 52b1d40c7cdd2ea40b26bd6952537d5c, type: 3}
@@ -5423,18 +5457,42 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1157342426}
+    - target: {fileID: 845337603547389409, guid: 7b9437bd34c05b14f97e93e38b750eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1157342426}
+    - target: {fileID: 845337603547389409, guid: 7b9437bd34c05b14f97e93e38b750eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Resume
+      objectReference: {fileID: 0}
     - target: {fileID: 1075644529784537972, guid: 7b9437bd34c05b14f97e93e38b750eae, type: 3}
       propertyPath: m_Name
       value: Pause Menu
       objectReference: {fileID: 0}
     - target: {fileID: 1075644529784537972, guid: 7b9437bd34c05b14f97e93e38b750eae, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1360398552444914811, guid: 7b9437bd34c05b14f97e93e38b750eae, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1157342426}
+    - target: {fileID: 3306924857279955498, guid: 7b9437bd34c05b14f97e93e38b750eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1157342426}
+    - target: {fileID: 3306924857279955498, guid: 7b9437bd34c05b14f97e93e38b750eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Settings
+      objectReference: {fileID: 0}
+    - target: {fileID: 3925717326059736339, guid: 7b9437bd34c05b14f97e93e38b750eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1157342426}
+    - target: {fileID: 3925717326059736339, guid: 7b9437bd34c05b14f97e93e38b750eae, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LoadMenu
+      objectReference: {fileID: 0}
     - target: {fileID: 5051085904867472450, guid: 7b9437bd34c05b14f97e93e38b750eae, type: 3}
       propertyPath: m_Pivot.x
       value: 0

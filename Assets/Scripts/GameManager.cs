@@ -4,8 +4,6 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     [Header("References")]
-    public GameObject GameOverMenu;
-    public GameObject GameWonMenu;
     public GameObject PauseMenuMenu;
 
     [Header("General")]
@@ -20,36 +18,35 @@ public class GameManager : MonoBehaviour
         Paused
     }
 
-    void Update()
-    {
-        if (Input.GetKeyDown("escape"))
-        {
-            Cursor.lockState = CursorLockMode.None;
-            Pause();
-        }
-    }
-
     public void Resume()
     {
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
-        IsPaused = false;
         PauseMenuMenu.SetActive(false);
+        IsPaused = false;
     }
 
     public void Pause()
     {
+        IsPaused = true;
+        Cursor.lockState = CursorLockMode.None;
         Time.timeScale = 0f;
         CurrentGameState = GameState.Paused;
-        IsPaused = true;
         PauseMenuMenu.SetActive(true);
+    }
+
+    public void Settings()
+    {
+        Time.timeScale = 0f;
+        Cursor.lockState = CursorLockMode.None;
+        IsPaused = false;
     }
 
     public void LoadMenu()
     {
         Cursor.lockState = CursorLockMode.None;
-        SceneManager.LoadScene("Menu");
-        GameOverMenu.SetActive(false);
+        SceneManager.LoadScene("Scene_MainMenu");
+        //GameOverMenu.SetActive(false);
     }
 
     public void GameLostMenu()
@@ -58,11 +55,19 @@ public class GameManager : MonoBehaviour
         CurrentGameState = GameState.Lost;
         Cursor.lockState = CursorLockMode.None;
         Time.timeScale = 0f;
-        GameOverMenu.SetActive(true);
+        //GameOverMenu.SetActive(true);
     }
 
     public void QuitGame()
     {
         Application.Quit();
+    }
+
+    public void StartGame()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        Time.timeScale = 1f;
+
+        SceneManager.LoadScene("Scene_Cliffside");
     }
 }
