@@ -6,7 +6,7 @@ public class WaveManager : MonoBehaviour
 {
     [Header("References")]
     public GameObject EnemyPrefab;
-    public HUDManager HUDManager;
+    public UserInterfaceManager HUDManager;
     public EnemyPool EnemyPool;
     [Header("Enemy Spawn")]
     public Transform[] SpawnPoints;

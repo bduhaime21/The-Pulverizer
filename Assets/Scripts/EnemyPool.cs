@@ -3,13 +3,15 @@ using UnityEngine;
 
 public class EnemyPool : MonoBehaviour
 {
-    public static EnemyPool Instance; // global access point
+    public static EnemyPool Instance;   // global access point
 
     [Header("References")]
     public GameObject enemyPrefab;
+    public UserInterfaceManager HUD;              // REF for UI changes
 
     [Header("General")]
     public int poolSize = 30;
+    public int CurrentAlive;
 
     [Tooltip("Private")]
     private Queue<GameObject> pool = new();
@@ -43,6 +45,8 @@ public class EnemyPool : MonoBehaviour
         GameObject enemy = pool.Dequeue();
         enemy.transform.SetPositionAndRotation(position, rotation); 
         enemy.SetActive(true);
+        CurrentAlive++;
+        SetCurrentAlive(CurrentAlive);
         return enemy;
     }
 
@@ -50,5 +54,15 @@ public class EnemyPool : MonoBehaviour
     {
         enemy.SetActive(false);
         pool.Enqueue(enemy);
+        CurrentAlive--;
+        SetCurrentAlive(CurrentAlive);
+    }
+
+    void SetCurrentAlive(int maxAlive)
+    {
+        if (UserInterfaceManager.Instance != null)
+        {
+            UserInterfaceManager.Instance.SetCurrentAliveHUD(maxAlive);
+        }
     }
 }

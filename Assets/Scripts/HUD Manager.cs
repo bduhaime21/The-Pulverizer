@@ -1,9 +1,9 @@
 using TMPro;
 using UnityEngine;
 
-public class HUDManager : MonoBehaviour
+public class UserInterfaceManager : MonoBehaviour
 {
-    public static HUDManager Instance { get; private set; }
+    public static UserInterfaceManager Instance { get; private set; }
 
     [Header("Refernces")]
     public GameObject PlayerHUD;
@@ -12,6 +12,7 @@ public class HUDManager : MonoBehaviour
     public TextMeshProUGUI TextCurrentScore;
     [Header("Wave")]
     public TextMeshProUGUI TextCurrentWave;
+    public TextMeshProUGUI TextCurrentAlive;
 
     [Header("Weapon UI")]
     public TextMeshProUGUI TextCurrentAmmo;
@@ -38,6 +39,7 @@ public class HUDManager : MonoBehaviour
     {
         TextCurrentScore.text = "0";
         TextCurrentWave.text = "0";
+        TextCurrentAlive.text = "0";
     }
 
     public void UpdateScoreText(int score)
@@ -68,5 +70,11 @@ public class HUDManager : MonoBehaviour
     {
         if (TextAmmoPool != null)
             TextAmmoPool.text = maxAmmoPool.ToString();
+    }
+
+    public void SetCurrentAliveHUD(int current)
+    {
+        if (TextCurrentAlive != null)
+            TextCurrentAlive.text = current.ToString();
     }
 }

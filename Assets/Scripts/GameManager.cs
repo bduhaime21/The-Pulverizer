@@ -3,12 +3,28 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
+
     [Header("References")]
     public GameObject PauseMenuMenu;
 
     [Header("General")]
     public bool IsPaused = false;
     public GameState CurrentGameState;
+
+    public static GameManager Instance { get; private set; }
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+        }
+        else
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+    }
 
     public enum GameState
     {
@@ -18,43 +34,47 @@ public class GameManager : MonoBehaviour
         Paused
     }
 
+    public void StartGame()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        Time.timeScale = 1f;
+
+        SceneManager.LoadScene("Scene_Cliffside");
+    }
     public void Resume()
     {
+        IsPaused = false;
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
         PauseMenuMenu.SetActive(false);
-        IsPaused = false;
     }
 
     public void Pause()
     {
         IsPaused = true;
-        Cursor.lockState = CursorLockMode.None;
         Time.timeScale = 0f;
+        Cursor.lockState = CursorLockMode.None;
         CurrentGameState = GameState.Paused;
         PauseMenuMenu.SetActive(true);
     }
 
     public void Settings()
     {
-        Time.timeScale = 0f;
-        Cursor.lockState = CursorLockMode.None;
-        IsPaused = false;
+        Debug.Log("Settings button pressed");
     }
 
     public void LoadMenu()
     {
         Cursor.lockState = CursorLockMode.None;
         SceneManager.LoadScene("Scene_MainMenu");
-        //GameOverMenu.SetActive(false);
     }
 
     public void GameLostMenu()
     {
         IsPaused = true;
+        Time.timeScale = 0f;
         CurrentGameState = GameState.Lost;
         Cursor.lockState = CursorLockMode.None;
-        Time.timeScale = 0f;
         //GameOverMenu.SetActive(true);
     }
 
@@ -63,11 +83,4 @@ public class GameManager : MonoBehaviour
         Application.Quit();
     }
 
-    public void StartGame()
-    {
-        Cursor.lockState = CursorLockMode.Locked;
-        Time.timeScale = 1f;
-
-        SceneManager.LoadScene("Scene_Cliffside");
-    }
 }

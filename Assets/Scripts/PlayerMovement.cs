@@ -1,0 +1,70 @@
+using UnityEngine;
+
+public class PlayerMovement : MonoBehaviour
+{
+    [Header("References")]
+    public CharacterController PlayerController;
+    public GameManager GameManager;
+    public Transform GroundCheck;
+    public LayerMask GroundMask;
+
+    [Header("General")]
+    public float GroundCheckRadius = 2f;
+
+    [Header("Movement")]
+    public float GroundSpeed = 10f;
+    public float JumpForce = 9f;
+    public float GravityDownForce = -10f;
+
+    [Header("Environment")]
+    public float KillHeight = -50f;
+
+    // Other
+    float InputHorizontal;
+    float InputVertical;
+    Vector3 Velocity;
+
+    // Public
+    bool isDead;
+    bool isGrounded;
+
+    // Update is called once per frame
+    void Update()
+    {
+        isGrounded = Physics.CheckSphere(GroundCheck.position, GroundCheckRadius, GroundMask);
+
+        // check for Y kill
+        if (!isDead && transform.position.y < KillHeight)
+        {
+            Debug.Log("Player Died to falling");
+            isDead = true;
+        }
+
+        // Store new values for the axis inputs
+        InputHorizontal = Input.GetAxis("Horizontal");
+        InputVertical = Input.GetAxis("Vertical");
+
+        if (Input.GetKeyDown("escape"))
+        {
+            GameManager.Pause();
+        }
+
+        HandleCharacterMovement();
+    }
+
+    void HandleCharacterMovement()
+    {
+        Vector3 move = transform.right * InputHorizontal + transform.forward * InputVertical;
+
+        PlayerController.Move(GroundSpeed * Time.deltaTime * move);
+
+        if (Input.GetButtonDown("Jump") && isGrounded)
+        {
+            Velocity.y = Mathf.Sqrt(JumpForce * -2f * GravityDownForce);
+        }
+
+        Velocity.y += GravityDownForce * Time.deltaTime;
+       
+        PlayerController.Move(Velocity * Time.deltaTime);
+    }
+}

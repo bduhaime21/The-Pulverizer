@@ -29,7 +29,7 @@ public class WeaponController : MonoBehaviour
 
 
     [Header("UI")]
-    public HUDManager HUD;      // REF for UI changes
+    public UserInterfaceManager HUD;      // REF for UI changes
 
     [Tooltip("Private")]
     private bool IsReloading = false;       // if player reloading
@@ -54,7 +54,7 @@ public class WeaponController : MonoBehaviour
         // set burst left to starting amount
         BurstBulletsLeft = BulletsPerBurst;
         // set HUD reference
-        HUD = HUDManager.Instance;
+        HUD = UserInterfaceManager.Instance;
     }
 
     // start is called once before the first execution of Update after the MonoBehaviour is created
@@ -67,12 +67,14 @@ public class WeaponController : MonoBehaviour
         // Set current ammo text
         UpdateCurrentAmmoUI(CurrentAmmo);
         SetAmmoPoolUI(AmmoReserveSize);
-        Debug.Log("Initital ammo: " + CurrentAmmo);
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (GameManager.Instance != null && GameManager.Instance.IsPaused)
+            return;
+
         if (CurrentShootingMode == FiringMode.Auto)
         {
             IsShooting = Input.GetButton("Fire");
@@ -110,12 +112,9 @@ public class WeaponController : MonoBehaviour
         // Set false so player can not shoot all at the same time
         ReadyToFire = false;
 
-        if (CurrentAmmo == 0 && !IsReloading)
+        if (CurrentAmmo == 0)
         {
-            // Play empty mag sound
-            StartCoroutine(DelayForSeconds(0.2f));
-            AudioManager.Play("Dry fire");
-            Invoke(nameof(ResetShot), FireRate);
+            StartCoroutine(DryFireSound(0.5f));
             return; // Exit function to not spawn the bullet
         }
 
@@ -193,9 +192,13 @@ public class WeaponController : MonoBehaviour
     }
     
     // Wait for how many seconds
-    IEnumerator DelayForSeconds(float delayTime)
+    IEnumerator DryFireSound(float delayTime)
     {
+        // Play empty mag sound
+        AudioManager.Play("Dry fire");
+
         yield return new WaitForSeconds(delayTime);
+        Invoke(nameof(ResetShot), FireRate);
     }
 
     // Allow the player to fire
@@ -208,9 +211,9 @@ public class WeaponController : MonoBehaviour
     // Update current ammo text inside HUD
     void UpdateCurrentAmmoUI(int currentAmmo)
     {
-        if (HUDManager.Instance != null)
+        if (UserInterfaceManager.Instance != null)
         {
-            HUDManager.Instance.UpdateCurrentAmmoHUD(currentAmmo);
+            UserInterfaceManager.Instance.UpdateCurrentAmmoHUD(currentAmmo);
         }
     }
 
@@ -218,19 +221,19 @@ public class WeaponController : MonoBehaviour
     void UpdateAmmoPoolUI(int ammoPoolChange)
     {
 
-        if (HUDManager.Instance != null)
+        if (UserInterfaceManager.Instance != null)
         {
             CurrentAmmoReserve -= ammoPoolChange;
-            HUDManager.Instance.UpdateAmmoPoolHUD(CurrentAmmoReserve);
+            UserInterfaceManager.Instance.UpdateAmmoPoolHUD(CurrentAmmoReserve);
         }
     }
 
     // Update starting ammo pool text inside HUD
     void SetAmmoPoolUI(int maxAmmoPool)
     {
-        if (HUDManager.Instance != null)
+        if (UserInterfaceManager.Instance != null)
         {
-            HUDManager.Instance.SetAmmoPoolHUD(maxAmmoPool);
+            UserInterfaceManager.Instance.SetAmmoPoolHUD(maxAmmoPool);
         }
     }
 }
