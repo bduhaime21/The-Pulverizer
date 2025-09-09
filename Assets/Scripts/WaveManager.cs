@@ -6,7 +6,7 @@ public class WaveManager : MonoBehaviour
 {
     [Header("References")]
     public GameObject EnemyPrefab;
-    public UserInterfaceManager HUDManager;
+    public UserInterfaceManager UIManager;
     public EnemyPool EnemyPool;
     [Header("Enemy Spawn")]
     public Transform[] SpawnPoints;
@@ -47,7 +47,7 @@ public class WaveManager : MonoBehaviour
     IEnumerator SpawnWave()
     {
         // Update wave count text
-        HUDManager.UpdateWaveText();
+        UIManager.UpdateWaveText();
 
         // Check if waves are finished
         if (EndWave == false)
@@ -83,7 +83,7 @@ public class WaveManager : MonoBehaviour
 
     public void UpdateScore(int score)
     {
-        HUDManager.UpdateScoreText(score);
+        UIManager.UpdateScoreText(score);
     }
 
 

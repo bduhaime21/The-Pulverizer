@@ -5,7 +5,7 @@ public class GameManager : MonoBehaviour
 {
 
     [Header("References")]
-    public GameObject PauseMenuMenu;
+    public GameObject PauseMenu;
 
     [Header("General")]
     public bool IsPaused = false;
@@ -46,7 +46,7 @@ public class GameManager : MonoBehaviour
         IsPaused = false;
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
-        PauseMenuMenu.SetActive(false);
+        PauseMenu.SetActive(false);
     }
 
     public void Pause()
@@ -55,7 +55,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
         CurrentGameState = GameState.Paused;
-        PauseMenuMenu.SetActive(true);
+        PauseMenu.SetActive(true);
     }
 
     public void Settings()

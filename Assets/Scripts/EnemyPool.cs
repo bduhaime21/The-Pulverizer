@@ -7,7 +7,7 @@ public class EnemyPool : MonoBehaviour
 
     [Header("References")]
     public GameObject enemyPrefab;
-    public UserInterfaceManager HUD;              // REF for UI changes
+    public UserInterfaceManager UIManager;              // REF for UI changes
 
     [Header("General")]
     public int poolSize = 30;
