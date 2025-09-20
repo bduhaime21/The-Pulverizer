@@ -1,4 +1,5 @@
 using UnityEngine;
+using static UnityEditor.Searcher.SearcherWindow.Alignment;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -7,13 +8,13 @@ public class PlayerMovement : MonoBehaviour
     public GameManager GameManager;
     public Transform GroundCheck;
     public LayerMask GroundMask;
+    public Animator TargetAnimator;
 
     [Header("General")]
     public float GroundCheckRadius = 2f;
 
     [Header("Movement")]
-    public float GroundSpeed = 10f;
-    public float JumpForce = 9f;
+    public float GroundSpeed;
     public float GravityDownForce = -10f;
 
     [Header("Environment")]
@@ -44,9 +45,23 @@ public class PlayerMovement : MonoBehaviour
         InputHorizontal = Input.GetAxis("Horizontal");
         InputVertical = Input.GetAxis("Vertical");
 
-        if (Input.GetKeyDown("escape"))
+        TargetAnimator.SetFloat("moveX", InputHorizontal);
+        TargetAnimator.SetFloat("moveY", InputVertical);
+
+        if (InputHorizontal != 0 || InputVertical != 0)
         {
-            GameManager.Pause();
+            TargetAnimator.SetBool("Idle", true);
+        } else
+        {
+            TargetAnimator.SetBool("Idle", false);
+        }
+
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (GameManager != null)
+            {
+                GameManager.Pause();
+            }
         }
 
         HandleCharacterMovement();
@@ -58,13 +73,6 @@ public class PlayerMovement : MonoBehaviour
 
         PlayerController.Move(GroundSpeed * Time.deltaTime * move);
 
-        if (Input.GetButtonDown("Jump") && isGrounded)
-        {
-            Velocity.y = Mathf.Sqrt(JumpForce * -2f * GravityDownForce);
-        }
-
-        Velocity.y += GravityDownForce * Time.deltaTime;
-       
-        PlayerController.Move(Velocity * Time.deltaTime);
+        //Velocity.y += GravityDownForce * Time.deltaTime;
     }
 }
