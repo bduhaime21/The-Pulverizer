@@ -15,7 +15,7 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Movement")]
     public float GroundSpeed;
-    public float GravityDownForce = -10f;
+    public float GravityDownForce = 10f;
 
     [Header("Environment")]
     public float KillHeight = -50f;
@@ -69,10 +69,23 @@ public class PlayerMovement : MonoBehaviour
 
     void HandleCharacterMovement()
     {
-        Vector3 move = transform.right * InputHorizontal + transform.forward * InputVertical;
+        Vector3 move = (transform.right * InputHorizontal) + (transform.forward * InputVertical);
 
         PlayerController.Move(GroundSpeed * Time.deltaTime * move);
 
-        //Velocity.y += GravityDownForce * Time.deltaTime;
+        // Gravity
+        if (isGrounded && Velocity.y < 0)
+        {
+            // small negative so the controller sticks to the ground
+            Velocity.y = -2f;
+        }
+        else
+        {
+            // apply gravity (negative!)
+            Velocity.y -= GravityDownForce * Time.deltaTime;
+        }
+
+        // Apply vertical velocity
+        PlayerController.Move(Velocity * Time.deltaTime);
     }
 }

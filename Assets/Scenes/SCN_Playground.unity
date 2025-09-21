@@ -561,12 +561,8 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 718121899948125453, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
-      propertyPath: GameManager
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 718121899948125453, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
-      propertyPath: GroundSpeed
-      value: 4
+      propertyPath: GravityDownForce
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1435542843991039561, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
       propertyPath: m_Name
@@ -611,10 +607,6 @@ PrefabInstance:
     - target: {fileID: 6175607387724431954, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6267901765829462342, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
-      propertyPath: m_Mass
-      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
