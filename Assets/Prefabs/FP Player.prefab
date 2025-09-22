@@ -557,16 +557,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: daeee97b55d9cb84d8eeca5e4b5819a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PlayerController: {fileID: 1539777327544923065}
   GameManager: {fileID: 0}
-  GroundCheck: {fileID: 4241230185134400833}
+  TargetAnimator: {fileID: 6818892259604290606}
   GroundMask:
     serializedVersion: 2
     m_Bits: 8
-  TargetAnimator: {fileID: 6818892259604290606}
-  GroundCheckRadius: 2
-  GroundSpeed: 4
-  GravityDownForce: -30
+  GroundCheck: {fileID: 4241230185134400833}
+  PlayerController: {fileID: 1539777327544923065}
+  GroundSpeed: 5
+  GravityForce: 10
   KillHeight: -50
 --- !u!95 &6818892259604290606
 Animator:
@@ -2542,7 +2541,7 @@ Transform:
   m_GameObject: {fileID: 7807760399941000243}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.7, z: 0.3}
+  m_LocalPosition: {x: 0, y: 1.7, z: 0.45}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

@@ -560,25 +560,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 718121899948125453, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
-      propertyPath: GravityDownForce
-      value: 10
-      objectReference: {fileID: 0}
     - target: {fileID: 1435542843991039561, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
       propertyPath: m_Name
       value: FP Player
       objectReference: {fileID: 0}
     - target: {fileID: 6175607387724431954, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.5432525
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6175607387724431954, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 6175607387724431954, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -4.8788657
+      value: -6
       objectReference: {fileID: 0}
     - target: {fileID: 6175607387724431954, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
       propertyPath: m_LocalRotation.w

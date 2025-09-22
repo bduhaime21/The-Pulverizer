@@ -4,18 +4,17 @@ using static UnityEditor.Searcher.SearcherWindow.Alignment;
 public class PlayerMovement : MonoBehaviour
 {
     [Header("References")]
-    public CharacterController PlayerController;
     public GameManager GameManager;
-    public Transform GroundCheck;
-    public LayerMask GroundMask;
     public Animator TargetAnimator;
 
     [Header("General")]
-    public float GroundCheckRadius = 2f;
+    public LayerMask GroundMask;
+    public Transform GroundCheck;
 
     [Header("Movement")]
+    public CharacterController PlayerController;
     public float GroundSpeed;
-    public float GravityDownForce = 10f;
+    public float GravityForce = 10f;
 
     [Header("Environment")]
     public float KillHeight = -50f;
@@ -25,9 +24,11 @@ public class PlayerMovement : MonoBehaviour
     float InputVertical;
     Vector3 Velocity;
 
-    // Public
-    bool isDead;
-    bool isGrounded;
+    // Private
+    private bool isDead;
+    private bool isGrounded;
+    private float BackwardsForce = 1f;
+    private float GroundCheckRadius = 2f;
 
     // Update is called once per frame
     void Update()
@@ -51,6 +52,12 @@ public class PlayerMovement : MonoBehaviour
         if (InputHorizontal != 0 || InputVertical != 0)
         {
             TargetAnimator.SetBool("Idle", true);
+            BackwardsForce = 1f;
+
+            if (InputVertical < 0)
+            {
+                BackwardsForce = 2f;
+            }
         } else
         {
             TargetAnimator.SetBool("Idle", false);
@@ -71,7 +78,7 @@ public class PlayerMovement : MonoBehaviour
     {
         Vector3 move = (transform.right * InputHorizontal) + (transform.forward * InputVertical);
 
-        PlayerController.Move(GroundSpeed * Time.deltaTime * move);
+        PlayerController.Move(GroundSpeed/BackwardsForce * Time.deltaTime * move);
 
         // Gravity
         if (isGrounded && Velocity.y < 0)
@@ -82,7 +89,7 @@ public class PlayerMovement : MonoBehaviour
         else
         {
             // apply gravity (negative!)
-            Velocity.y -= GravityDownForce * Time.deltaTime;
+            Velocity.y -= GravityForce * Time.deltaTime;
         }
 
         // Apply vertical velocity
