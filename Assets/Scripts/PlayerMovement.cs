@@ -13,7 +13,8 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Movement")]
     public CharacterController PlayerController;
-    public float GroundSpeed;
+    public float CurrentGroundSpeed;
+    public float NormalGroundSpeed;
     public float GravityForce = 10f;
 
     [Header("Environment")]
@@ -27,7 +28,6 @@ public class PlayerMovement : MonoBehaviour
     // Private
     private bool isDead;
     private bool isGrounded;
-    private float BackwardsForce = 1f;
     private float GroundCheckRadius = 2f;
 
     // Update is called once per frame
@@ -51,16 +51,12 @@ public class PlayerMovement : MonoBehaviour
 
         if (InputHorizontal != 0 || InputVertical != 0)
         {
-            TargetAnimator.SetBool("Idle", true);
-            BackwardsForce = 1f;
+            CurrentGroundSpeed = NormalGroundSpeed - 1;
 
-            if (InputVertical < 0)
+            if (InputVertical >= -0)
             {
-                BackwardsForce = 2f;
+                CurrentGroundSpeed = NormalGroundSpeed;
             }
-        } else
-        {
-            TargetAnimator.SetBool("Idle", false);
         }
 
         if (Input.GetKeyDown(KeyCode.Escape))
@@ -78,7 +74,7 @@ public class PlayerMovement : MonoBehaviour
     {
         Vector3 move = (transform.right * InputHorizontal) + (transform.forward * InputVertical);
 
-        PlayerController.Move(GroundSpeed/BackwardsForce * Time.deltaTime * move);
+        PlayerController.Move(CurrentGroundSpeed * Time.deltaTime * move);
 
         // Gravity
         if (isGrounded && Velocity.y < 0)
