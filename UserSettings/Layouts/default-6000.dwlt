@@ -19,7 +19,7 @@ MonoBehaviour:
     width: 1920
     height: 989
   m_ShowMode: 4
-  m_Title: Project
+  m_Title: Scene
   m_RootView: {fileID: 2}
   m_MinSize: {x: 875, y: 300}
   m_MaxSize: {x: 10000, y: 10000}
@@ -118,7 +118,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 100}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 1
-  controlID: 48
+  controlID: 51
   draggingID: 0
 --- !u!114 &6
 MonoBehaviour:
@@ -145,7 +145,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 100}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 49
+  controlID: 52
   draggingID: 0
 --- !u!114 &7
 MonoBehaviour:
@@ -197,7 +197,7 @@ MonoBehaviour:
   m_MinSize: {x: 100, y: 100}
   m_MaxSize: {x: 8096, y: 16192}
   vertical: 1
-  controlID: 50
+  controlID: 53
   draggingID: 0
 --- !u!114 &9
 MonoBehaviour:
@@ -257,7 +257,7 @@ MonoBehaviour:
   - {fileID: 14}
   - {fileID: 13}
   m_Selected: 0
-  m_LastSelected: 2
+  m_LastSelected: 1
 --- !u!114 &11
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -689,7 +689,7 @@ MonoBehaviour:
       y: 21
       width: 1061
       height: 513
-    m_Scale: {x: 0.47499996, y: 0.475}
+    m_Scale: {x: 0.475, y: 0.475}
     m_Translation: {x: 530.5, y: 256.5}
     m_MarginLeft: 0
     m_MarginRight: 0
@@ -751,21 +751,21 @@ MonoBehaviour:
       scrollPos: {x: 0, y: 0}
       m_SelectedIDs: 
       m_LastClickedID: 0
-      m_ExpandedIDs: 84c3f8ff88c3f8ff18fbffff
+      m_ExpandedIDs: 18fbffff
       m_RenameOverlay:
         m_UserAcceptedRename: 0
-        m_Name: ROBOT_SOLDIER_RIG
-        m_OriginalName: ROBOT_SOLDIER_RIG
+        m_Name: 
+        m_OriginalName: 
         m_EditFieldRect:
           serializedVersion: 2
           x: 0
           y: 0
           width: 0
           height: 0
-        m_UserData: -105532
+        m_UserData: 0
         m_IsWaitingForDelay: 0
         m_IsRenaming: 0
-        m_OriginalEventType: 0
+        m_OriginalEventType: 11
         m_IsRenamingFilename: 0
         m_TrimLeadingAndTrailingWhitespace: 0
         m_ClientGUIView: {fileID: 7}
@@ -1285,9 +1285,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 5.6838284, y: 1.1559938, z: -3.4660795}
+    m_Target: {x: 4.4806867, y: 2.0259283, z: -2.675294}
     speed: 2
-    m_Value: {x: 0.52971226, y: 1.5940013, z: 1.9739714}
+    m_Value: {x: 4.4806867, y: 2.0259283, z: -2.675294}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1333,13 +1333,13 @@ MonoBehaviour:
     m_GridAxis: 1
     m_gridOpacity: 0.276
   m_Rotation:
-    m_Target: {x: 0.07606583, y: 0.38331884, z: -0.03169192, w: 0.91990155}
+    m_Target: {x: 0.0545771, y: 0.68320465, z: -0.05133595, w: 0.7263264}
     speed: 2
-    m_Value: {x: 0.024827331, y: -0.9745004, z: 0.13832141, w: 0.17492776}
+    m_Value: {x: 0.05465588, y: 0.68213737, z: -0.05125575, w: 0.72737485}
   m_Size:
     m_Target: 3.5253654
     speed: 2
-    m_Value: 0.14597924
+    m_Value: 3.5253654
   m_Ortho:
     m_Target: 0
     speed: 2
@@ -1420,7 +1420,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Characters
+    - Assets/Characters/Robot Soldier/Mesh
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -1430,16 +1430,16 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 82
   m_LastFolders:
-  - Assets/Characters
+  - Assets/Characters/Robot Soldier/Mesh
   m_LastFoldersGridSize: 82
   m_LastProjectPath: E:\Unity\Projects\The Pulverizer
   m_LockTracker:
     m_IsLocked: 0
   m_FolderTreeState:
     scrollPos: {x: 0, y: 13}
-    m_SelectedIDs: 62ae0000
-    m_LastClickedID: 44642
-    m_ExpandedIDs: 00000000d4ac0000dcac0000deac0000b805010000ca9a3b
+    m_SelectedIDs: f0b10000
+    m_LastClickedID: 45552
+    m_ExpandedIDs: 0000000032b0000034b0000036b0000038b00000c4b10000e0b1000000ca9a3b
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1468,7 +1468,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
-    m_ExpandedIDs: 00000000d4ac0000d6ac0000d8ac0000daac0000dcac0000deac0000
+    m_ExpandedIDs: 0000000032b0000034b0000036b0000038b00000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
