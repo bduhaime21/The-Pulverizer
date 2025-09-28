@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using TMPro;
 
 public class WeaponController : MonoBehaviour
 {
@@ -26,7 +25,6 @@ public class WeaponController : MonoBehaviour
     public int BulletsPerSpread = 5;    // amount for each spread
     [Tooltip("Private")]
     private int BurstBulletsLeft;       // amount left for the burst
-
 
     [Header("UI")]
     public UserInterfaceManager HUD;      // REF for UI changes

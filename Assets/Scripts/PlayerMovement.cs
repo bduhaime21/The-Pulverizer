@@ -29,6 +29,9 @@ public class PlayerMovement : MonoBehaviour
     private bool isDead;
     private bool isGrounded;
     private float GroundCheckRadius = 2f;
+    private bool IsAiming;
+    private float TargetWeight;
+    private float CurrentWeight;
 
     // Update is called once per frame
     void Update()
@@ -57,6 +60,17 @@ public class PlayerMovement : MonoBehaviour
             {
                 CurrentGroundSpeed = NormalGroundSpeed;
             }
+        }
+
+        if (IsAiming = Input.GetButton("Aim"))
+        {
+            TargetWeight = 1f;
+            CurrentWeight = TargetAnimator.GetFloat("aimWeight");
+            TargetAnimator.SetFloat("aimWeight", TargetWeight);
+        }
+        else
+        {
+            TargetAnimator.SetFloat("aimWeight", 0f);
         }
 
         if (Input.GetKeyDown(KeyCode.Escape))
