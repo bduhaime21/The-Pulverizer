@@ -62,6 +62,7 @@ public class PlayerMovement : MonoBehaviour
             }
         }
 
+        /*
         if (IsAiming = Input.GetButton("Aim"))
         {
             TargetWeight = 1f;
@@ -72,6 +73,7 @@ public class PlayerMovement : MonoBehaviour
         {
             TargetAnimator.SetFloat("aimWeight", 0f);
         }
+        */
 
         if (Input.GetKeyDown(KeyCode.Escape))
         {
