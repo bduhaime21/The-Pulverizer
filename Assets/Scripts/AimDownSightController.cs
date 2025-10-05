@@ -3,8 +3,8 @@ using UnityEngine.Animations.Rigging;
 
 public class AimDownSightController : MonoBehaviour
 {
-    public Rig ADSRig;                  // Drag ADS_Rig here
-    public float ADSLerpSpeed = 10f;
+    public Rig ADSRig;                  // Rig used for ADS
+    public float ADSLerpSpeed = 5f;
     private float TargetWeight = 0f;
 
     void Update()
@@ -15,8 +15,6 @@ public class AimDownSightController : MonoBehaviour
             TargetWeight = 1f;
         } else
             TargetWeight = 0f;
-
-        Debug.Log(TargetWeight);
 
         // Smoothly blend rig weight
         ADSRig.weight = Mathf.Lerp(ADSRig.weight, TargetWeight, Time.deltaTime * ADSLerpSpeed);

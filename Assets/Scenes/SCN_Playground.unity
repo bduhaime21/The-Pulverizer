@@ -661,9 +661,33 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1588305913072844477, guid: c0dd41f038deca246b8d4479e74f47c7, type: 3}
+      propertyPath: m_Weight
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5032464119224154249, guid: c0dd41f038deca246b8d4479e74f47c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 270
+      objectReference: {fileID: 0}
+    - target: {fileID: 5032464119224154249, guid: c0dd41f038deca246b8d4479e74f47c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5032464119224154249, guid: c0dd41f038deca246b8d4479e74f47c7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 5126148247227519009, guid: c0dd41f038deca246b8d4479e74f47c7, type: 3}
+      propertyPath: m_WarningMessage
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 6136984916195377337, guid: c0dd41f038deca246b8d4479e74f47c7, type: 3}
       propertyPath: m_Name
       value: FP Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 7971401594409997157, guid: c0dd41f038deca246b8d4479e74f47c7, type: 3}
+      propertyPath: m_Weight
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
