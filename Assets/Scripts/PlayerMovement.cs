@@ -1,4 +1,6 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -15,44 +17,53 @@ public class PlayerMovement : MonoBehaviour
     public float CurrentGroundSpeed;
     public float NormalGroundSpeed;
     public float GravityForce = 10f;
+    // Private
+    private float CurrentMoveX;
+    private float CurrentMoveY;
+    private float RawTargetX;
+    private float RawTargetY;
+    private Vector3 Velocity;
 
     [Header("Environment")]
     public float KillHeight = -50f;
 
-    // Other
-    float InputHorizontal;
-    float InputVertical;
-    Vector3 Velocity;
-
+    [Header("Animation")]
+    [SerializeField]private float BlendSmoothSpeed = 8f;
+    
     // Private
-    private bool isDead;
-    private bool isGrounded;
+    private bool IsDead;
+    private bool IsGrounded;
     private float GroundCheckRadius = 2f;
 
     // Update is called once per frame
     void Update()
     {
-        isGrounded = Physics.CheckSphere(GroundCheck.position, GroundCheckRadius, GroundMask);
+        IsGrounded = Physics.CheckSphere(GroundCheck.position, GroundCheckRadius, GroundMask);
 
         // check for Y kill
-        if (!isDead && transform.position.y < KillHeight)
+        if (!IsDead && transform.position.y < KillHeight)
         {
             Debug.Log("Player Died to falling");
-            isDead = true;
+            IsDead = true;
         }
 
-        // Store new values for the axis inputs
-        InputHorizontal = Input.GetAxis("Horizontal");
-        InputVertical = Input.GetAxis("Vertical");
+        // Get raw movement input 
+        RawTargetX = Input.GetAxis("Horizontal");
+        RawTargetY = Input.GetAxis("Vertical");
 
-        TargetAnimator.SetFloat("moveX", InputHorizontal);
-        TargetAnimator.SetFloat("moveY", InputVertical);
+        // Smoothly interpolate toward input values
+        CurrentMoveX = Mathf.MoveTowards(CurrentMoveX, RawTargetX, Time.deltaTime * BlendSmoothSpeed);
+        CurrentMoveY = Mathf.MoveTowards(CurrentMoveY, RawTargetY, Time.deltaTime * BlendSmoothSpeed);
 
-        if (InputHorizontal != 0 || InputVertical != 0)
+        // Send to animator
+        TargetAnimator.SetFloat("MoveX", CurrentMoveX);
+        TargetAnimator.SetFloat("MoveY", CurrentMoveY);
+
+        if (RawTargetX != 0 || RawTargetY != 0)
         {
             CurrentGroundSpeed = NormalGroundSpeed - 1;
 
-            if (InputVertical >= -0)
+            if (RawTargetY >= -0)
             {
                 CurrentGroundSpeed = NormalGroundSpeed;
             }
@@ -71,12 +82,17 @@ public class PlayerMovement : MonoBehaviour
 
     void HandleCharacterMovement()
     {
-        Vector3 move = (transform.right * InputHorizontal) + (transform.forward * InputVertical);
+        // Get movement direction for player
+        Vector3 CurrentMovement = (transform.right * RawTargetX) + (transform.forward * RawTargetY);
 
-        PlayerController.Move(CurrentGroundSpeed * Time.deltaTime * move);
+        // Clamp movement so that going diagonal is not faster than other directions
+        CurrentMovement = Vector3.ClampMagnitude(CurrentMovement, 1f);
+
+        // Apply movement to player controller
+        PlayerController.Move(CurrentGroundSpeed * Time.deltaTime * CurrentMovement);
 
         // Gravity
-        if (isGrounded && Velocity.y < 0)
+        if (IsGrounded && Velocity.y < 0)
         {
             // small negative so the controller sticks to the ground
             Velocity.y = -2f;

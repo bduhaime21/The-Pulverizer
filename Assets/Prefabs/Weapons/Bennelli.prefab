@@ -460,6 +460,7 @@ GameObject:
   - component: {fileID: 414706556936889408}
   - component: {fileID: 2966579407191250136}
   - component: {fileID: 7019232836064579629}
+  - component: {fileID: 1534841816979488598}
   m_Layer: 10
   m_Name: Bennelli
   m_TagString: Untagged
@@ -531,10 +532,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd27fa37173cbca40834084278199891, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HipfirePosition: {x: 0, y: 0, z: 0}
-  HipfireRotation: {x: 0, y: 0, z: 0}
-  AimPosition: {x: 0, y: 0.04, z: 0}
-  AimRotation: {x: 0, y: 0, z: 0}
+  WeaponSocketPosition: {x: 0, y: 0, z: 0}
+  WeaponSocketRotation: {x: 0, y: 0, z: 0}
 --- !u!114 &2966579407191250136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -612,6 +611,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1534841816979488598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7682426179919888097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd27fa37173cbca40834084278199891, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  WeaponSocketPosition: {x: 0, y: 0, z: 0}
+  WeaponSocketRotation: {x: 0, y: 0, z: 0}
 --- !u!1 &7840686965396461494
 GameObject:
   m_ObjectHideFlags: 0

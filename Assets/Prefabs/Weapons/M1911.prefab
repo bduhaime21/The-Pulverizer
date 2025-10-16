@@ -455,6 +455,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3508143530561572696}
   - component: {fileID: 3285865332904371264}
+  - component: {fileID: -7010406509161215755}
   - component: {fileID: 2966579407191250136}
   m_Layer: 10
   m_Name: M1911
@@ -504,6 +505,20 @@ MonoBehaviour:
   BulletsPerBurst: 3
   BulletsPerSpread: 5
   HUD: {fileID: 0}
+--- !u!114 &-7010406509161215755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7682426179919888097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd27fa37173cbca40834084278199891, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OffsetPosition: {x: 0.21025532, y: -0.021528775, z: 0.08368968}
+  OffsetRotation: {x: -8.367, y: -87.232, z: -83.167}
 --- !u!114 &2966579407191250136
 MonoBehaviour:
   m_ObjectHideFlags: 0

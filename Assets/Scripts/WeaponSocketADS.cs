@@ -49,12 +49,12 @@ public class WeaponSocketADS : MonoBehaviour
         }
 
         WeaponOffset wo = Gun.GetComponent<WeaponOffset>();
-        OffsetPos = wo.AimPosition;
-        OffsetRot = wo.AimRotation;
+        //OffsetPos = wo.AimPosition;
+        //OffsetRot = wo.AimRotation;
 
         if (wo != null)
         {
-            OffsetPos = wo.AimPosition;
+            //OffsetPos = wo.AimPosition;
         }
     }
 
