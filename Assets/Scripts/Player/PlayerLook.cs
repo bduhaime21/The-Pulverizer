@@ -3,10 +3,12 @@ using UnityEngine;
 public class PlayerLook : MonoBehaviour
 {
     // Mouse values
-    public float mouseSensitivity = 200f;
+    public float yMouseSens = 20f;
+    public float xMouseSens = 20f;
 
     // Player values
     public Transform playerBody;
+    public Camera playerCam;
 
     // Rotation values
     private float xRotation = 0f;
@@ -18,23 +20,21 @@ public class PlayerLook : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void ProcessLook(Vector2 input)
     {
         // Store new values for the axis inputs
-        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
-        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
+        float mouseX = input.x;
+        float mouseY = input.y;
 
         // Update rotation value by mouse y
-        xRotation -= mouseY;
-
+        xRotation -= (mouseY * Time.deltaTime) * yMouseSens;
         // Clamp the rotation value
-        xRotation = Mathf.Clamp(xRotation, -90f, 90f);
+        xRotation = Mathf.Clamp(xRotation, -80f, 80f);
 
         // Move the transform
-        transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
+        playerCam.transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
 
         // Rotate the player
-        playerBody.Rotate(Vector3.up * mouseX);
+        transform.Rotate((mouseX * Time.deltaTime) * xMouseSens * Vector3.up);
     }
 }
