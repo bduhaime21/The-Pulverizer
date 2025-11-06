@@ -1,6 +1,4 @@
-using Unity.VisualScripting;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -9,10 +7,9 @@ public class PlayerMovement : MonoBehaviour
     public Animator targetAnimator;
 
     [Header("Movement")]
-    public float currentGroundSpeed;
-    public float normalGroundSpeed;
-    public float gravityForce = -10f;
-    public float jumpHeight = 5f;
+    public float groundSpeed = 5f;
+    public float gravityForce = 16f;
+    public float jumpHeight = 1f;
     // Private
     private CharacterController playerController;
     private float currentMoveX;
@@ -32,6 +29,7 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         playerController = GetComponent<CharacterController>();
+        groundSpeed = 5f;
     }
 
     // Update is called once per frame
@@ -63,22 +61,22 @@ public class PlayerMovement : MonoBehaviour
     public void ProcessMove(Vector2 input)
     {
         // Store movement direction for player
-        Vector3 MovementDirection = Vector3.zero;
+        Vector3 moveDirection = Vector3.zero;
 
         // Get raw movement input
-        MovementDirection.x = input.x;
-        MovementDirection.z = input.y;
+        moveDirection.x = input.x;
+        moveDirection.z = input.y;
 
         // Clamp movement so that going diagonal is not faster than other directions
-        MovementDirection = Vector3.ClampMagnitude(MovementDirection, 1f);
+        moveDirection = Vector3.ClampMagnitude(moveDirection, 1f);
 
         // Apply movement to player controller
-        playerController.Move(currentGroundSpeed * Time.deltaTime * MovementDirection);
+        playerController.Move(groundSpeed * Time.deltaTime * transform.TransformDirection(moveDirection));
         velocity.y -= gravityForce * Time.deltaTime;
 
         // Smoothly interpolate toward input values
-        currentMoveX = Mathf.MoveTowards(currentMoveX, MovementDirection.x, Time.deltaTime * blendSmoothSpeed);
-        currentMoveY = Mathf.MoveTowards(currentMoveY, MovementDirection.z, Time.deltaTime * blendSmoothSpeed);
+        currentMoveX = Mathf.MoveTowards(currentMoveX, moveDirection.x, Time.deltaTime * blendSmoothSpeed);
+        currentMoveY = Mathf.MoveTowards(currentMoveY, moveDirection.z, Time.deltaTime * blendSmoothSpeed);
 
         // Gravity
         if (isGrounded && velocity.y < 0)
@@ -89,17 +87,6 @@ public class PlayerMovement : MonoBehaviour
 
         // Apply vertical velocity
         playerController.Move(velocity * Time.deltaTime);
-
-        // If movement is not zero then set speed to the fixed ground speed. If not set it to normal
-        if (MovementDirection.x != 0 || MovementDirection.z != 0)
-        {
-            currentGroundSpeed = normalGroundSpeed - 1;
-
-            if (MovementDirection.z >= -0)
-            {
-                currentGroundSpeed = normalGroundSpeed;
-            }
-        }
     }
 
     // On jump input apply
@@ -109,8 +96,7 @@ public class PlayerMovement : MonoBehaviour
         if (isGrounded)
         {
             // Apply jump force with the downward velocity
-            velocity.y = Mathf.Sqrt(jumpHeight * -3.0f * gravityForce);
-            Debug.Log("JUMP");
+            velocity.y = Mathf.Sqrt(jumpHeight * 3.0f * gravityForce);
         }
     }
 }

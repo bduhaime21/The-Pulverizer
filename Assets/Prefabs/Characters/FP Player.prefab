@@ -243,14 +243,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: daeee97b55d9cb84d8eeca5e4b5819a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GameManager: {fileID: 0}
-  TargetAnimator: {fileID: 7440610853932327247}
-  CurrentGroundSpeed: 0
-  NormalGroundSpeed: 5
-  GravityForce: 10
-  JumpHeight: 10
-  KillHeight: -50
-  BlendSmoothSpeed: 8
+  gameManager: {fileID: 0}
+  targetAnimator: {fileID: 7440610853932327247}
+  groundSpeed: 5
+  gravityForce: 10
+  jumpHeight: 2
+  killHeight: -50
+  blendSmoothSpeed: 8
 --- !u!114 &1414515360014545699
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -263,10 +262,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f02be0be762923e4088844f4698a38e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLook
-  yMouseSens: 100
-  xMouseSens: 100
-  PlayerBody: {fileID: 29409947853724762}
-  PlayerCam: {fileID: 7037125872662238095}
+  yMouseSens: 20
+  xMouseSens: 20
+  playerBody: {fileID: 29409947853724762}
+  playerCam: {fileID: 7037125872662238095}
 --- !u!114 &3097135970156270497
 MonoBehaviour:
   m_ObjectHideFlags: 0

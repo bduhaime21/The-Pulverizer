@@ -13531,17 +13531,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2314420984316199405, guid: cc894c3a9e615b747a7f155e4db32bd6, type: 3}
   m_PrefabInstance: {fileID: 924568832}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &932424971 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4386404671456113521, guid: 683d978012058d24d826cb593a1c6a30, type: 3}
-  m_PrefabInstance: {fileID: 799259855}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b115384a6b643c24ba8a0dd3f1d355d6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &932516562
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28362,71 +28351,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2314420984316199405, guid: cc894c3a9e615b747a7f155e4db32bd6, type: 3}
   m_PrefabInstance: {fileID: 1869682622}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1875424600
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 718121899948125453, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
-      propertyPath: GameManager
-      value: 
-      objectReference: {fileID: 932424971}
-    - target: {fileID: 718121899948125453, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
-      propertyPath: GroundSpeed
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 1435542843991039561, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
-      propertyPath: m_Name
-      value: FP Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 6175607387724431954, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 47
-      objectReference: {fileID: 0}
-    - target: {fileID: 6175607387724431954, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6175607387724431954, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -59
-      objectReference: {fileID: 0}
-    - target: {fileID: 6175607387724431954, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6175607387724431954, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6175607387724431954, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6175607387724431954, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6175607387724431954, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6175607387724431954, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6175607387724431954, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9ab6849ded37bb14282819f12135f84e, type: 3}
 --- !u!1001 &1877006850
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29132,17 +29056,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Version: 3
   m_UsePipelineSettings: 1
   m_AdditionalLightsShadowResolutionTier: 2
-  m_LightLayerMask: 1
-  m_RenderingLayers: 1
   m_CustomShadowLayers: 0
-  m_ShadowLayerMask: 1
-  m_ShadowRenderingLayers: 1
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
   m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1001 &1909706956
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33322,7 +33252,6 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1908780853}
-  - {fileID: 1875424600}
   - {fileID: 1694984929}
   - {fileID: 1631540786}
   - {fileID: 710680771}

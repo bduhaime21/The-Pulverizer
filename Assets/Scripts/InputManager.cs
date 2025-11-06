@@ -1,10 +1,11 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class InputManager : MonoBehaviour
 {
+    // Allow access to playerInteract.cs for triggering the interact input
+    public InputSystem_Actions.PlayerActions player;
+
     private InputSystem_Actions playerInput;
-    private InputSystem_Actions.PlayerActions player;
     private PlayerMovement playerMovement;
     private PlayerLook playerLook;
 
@@ -13,9 +14,11 @@ public class InputManager : MonoBehaviour
     {
         playerInput = new InputSystem_Actions();
         player = playerInput.Player;
+
         playerMovement = GetComponent<PlayerMovement>();
-        player.Jump.performed += ctx => playerMovement.Jump();
         playerLook = GetComponent<PlayerLook>();
+
+        player.Jump.performed += ctx => playerMovement.Jump();
     }
 
     // Update is called once per frame

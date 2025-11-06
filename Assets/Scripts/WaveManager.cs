@@ -73,7 +73,7 @@ public class WaveManager : MonoBehaviour
 
             // Spawn the enemy object
             GameObject EnemyGO = EnemyPool.GetEnemy(SpawnPoint.position, Quaternion.identity);
-            EnemyGO.GetComponent<EnemyController>().WaveManager = this;
+            EnemyGO.GetComponent<EnemyController>().waveManager = this;
 
             // Update the enemy count
             TargetsAlive++;

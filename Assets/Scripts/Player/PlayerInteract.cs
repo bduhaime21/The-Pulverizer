@@ -6,36 +6,40 @@ public class PlayerInteract : MonoBehaviour
     private InputManager inputManager;
 
     [SerializeField]
-    private float distance = 3f;
+    private float distance = 1.5f;
 
     [SerializeField]
-    private LayerMask layerMask;
+    private LayerMask interactableMask;
+    private PlayerUI playerUI;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         playerCam = GetComponent<PlayerLook>().playerCam;
         inputManager = GetComponent<InputManager>();
+        playerUI = GetComponent<PlayerUI>();
     }
 
     // Update is called once per frame
     void Update()
     {
+        playerUI.UpdateText(string.Empty);
         // Create a ray at the center of the camera, going outwards
-        Ray ray = new Ray(playerCam.transform.position, playerCam.transform.forward);
+        Ray ray = new(playerCam.transform.position, playerCam.transform.forward);
         Debug.DrawRay(ray.origin, ray.direction * distance);
-        RaycastHit HitInfo;
 
-        if (Physics.Raycast(ray, out HitInfo, distance, layerMask))
+        if (Physics.Raycast(ray, out RaycastHit hitInfo, distance, interactableMask))
         {
-            if (HitInfo.collider.GetComponent<Interactable>() != null)
+            if (hitInfo.collider.GetComponent<Interactable>() != null)
             {
-                Interactable Interactable = HitInfo.collider.GetComponent<Interactable>();
-                Debug.Log(HitInfo.collider.GetComponent<Interactable>().PromptMessage);
+                Interactable Interactable = hitInfo.collider.GetComponent<Interactable>();
+                playerUI.UpdateText(Interactable.promptMessage);
+
                 if (inputManager.player.Interact.triggered)
                 {
                     Interactable.BaseInteract();
                 }
+                
             }
         }
     }

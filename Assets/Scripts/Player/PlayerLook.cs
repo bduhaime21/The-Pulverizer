@@ -2,13 +2,13 @@ using UnityEngine;
 
 public class PlayerLook : MonoBehaviour
 {
+    // Player references
+    public Transform playerBody;
+    public Camera playerCam;
+
     // Mouse values
     public float yMouseSens = 20f;
     public float xMouseSens = 20f;
-
-    // Player values
-    public Transform playerBody;
-    public Camera playerCam;
 
     // Rotation values
     private float xRotation = 0f;
@@ -16,7 +16,6 @@ public class PlayerLook : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        xRotation -= 0f;
         Cursor.lockState = CursorLockMode.Locked;
     }
 
@@ -32,7 +31,7 @@ public class PlayerLook : MonoBehaviour
         xRotation = Mathf.Clamp(xRotation, -80f, 80f);
 
         // Move the transform
-        playerCam.transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
+        playerCam.transform.localRotation = Quaternion.Euler(xRotation, 0, 0);
 
         // Rotate the player
         transform.Rotate((mouseX * Time.deltaTime) * xMouseSens * Vector3.up);
