@@ -4,7 +4,7 @@ public class DrawDebugLine : MonoBehaviour
 {
     [Header("References")]
     public Transform SphereTransform;
-    public Vector3 LineDistance = new(0f,0f, -1f);
+    public Vector3 LineDistance = new(0f,0f,0f);
     
     public void OnDrawGizmos()
     {
