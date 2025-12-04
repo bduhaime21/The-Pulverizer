@@ -97,6 +97,7 @@ public class PlayerMovement : MonoBehaviour
         {
             // Apply jump force with the downward velocity
             velocity.y = Mathf.Sqrt(jumpHeight * 3.0f * gravityForce);
+            Debug.Log("Jump");
         }
     }
 }

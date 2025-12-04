@@ -39,7 +39,6 @@ public class PlayerInteract : MonoBehaviour
                 {
                     Interactable.BaseInteract();
                 }
-                
             }
         }
     }

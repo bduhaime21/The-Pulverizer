@@ -974,6 +974,17 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &910865188 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7716265781201784498, guid: c0dd41f038deca246b8d4479e74f47c7, type: 3}
+  m_PrefabInstance: {fileID: 1919116404}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70b342d8ce5c2fd48b8fa3147d48d1d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Animation.Rigging::UnityEngine.Animations.Rigging.Rig
 --- !u!1001 &966613345
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1031,6 +1042,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6d64f24d10b64fc45ae5a9377ab17ea0, type: 3}
+--- !u!114 &1091299933 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 338482824292410547, guid: c0dd41f038deca246b8d4479e74f47c7, type: 3}
+  m_PrefabInstance: {fileID: 1919116404}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70b342d8ce5c2fd48b8fa3147d48d1d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1448232288
 GameObject:
   m_ObjectHideFlags: 0
@@ -1513,15 +1535,34 @@ PrefabInstance:
       propertyPath: m_Name
       value: FP Player
       objectReference: {fileID: 0}
-    - target: {fileID: 7440610853932327247, guid: c0dd41f038deca246b8d4479e74f47c7, type: 3}
-      propertyPath: m_WarningMessage
-      value: 
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6136984916195377337, guid: c0dd41f038deca246b8d4479e74f47c7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1956972475}
   m_SourcePrefab: {fileID: 100100000, guid: c0dd41f038deca246b8d4479e74f47c7, type: 3}
+--- !u!1 &1956972467 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6136984916195377337, guid: c0dd41f038deca246b8d4479e74f47c7, type: 3}
+  m_PrefabInstance: {fileID: 1919116404}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1956972475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1956972467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1336060e67f75db478266ade0c59d80b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AimDownSightController
+  RightArmRig: {fileID: 1091299933}
+  WeaponAimRig: {fileID: 910865188}
+  ADSLerpSpeed: 5
 --- !u!1 &2071365723
 GameObject:
   m_ObjectHideFlags: 0
