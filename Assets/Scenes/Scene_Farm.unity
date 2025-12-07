@@ -10301,6 +10301,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4161427996504242727, guid: d810062c6b7dba442b17c7bca368c8c8, type: 3}
+      propertyPath: EndWave
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4161427996504242727, guid: d810062c6b7dba442b17c7bca368c8c8, type: 3}
       propertyPath: EnemyPool
       value: 
       objectReference: {fileID: 2056731136}

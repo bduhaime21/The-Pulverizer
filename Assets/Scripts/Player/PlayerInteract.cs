@@ -23,7 +23,11 @@ public class PlayerInteract : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        playerUI.UpdateText(string.Empty);
+        if (playerUI != null)
+        {
+            playerUI.UpdateText(string.Empty);
+        }
+
         // Create a ray at the center of the camera, going outwards
         Ray ray = new(playerCam.transform.position, playerCam.transform.forward);
         Debug.DrawRay(ray.origin, ray.direction * distance);

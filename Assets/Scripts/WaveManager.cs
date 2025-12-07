@@ -8,12 +8,14 @@ public class WaveManager : MonoBehaviour
     public GameObject EnemyPrefab;
     public UserInterfaceManager UIManager;
     public EnemyPool EnemyPool;
+
     [Header("Enemy Spawn")]
     public Transform[] SpawnPoints;
 
     [Header("General")]
     public int TargetsPerWave;
     public bool EndWave;
+
     [Header("Private")]
     private int TargetsNeeded;
     private int TargetsAlive = 0;
@@ -26,7 +28,6 @@ public class WaveManager : MonoBehaviour
     void Start()
     {
         TargetsNeeded = TargetsPerWave;
-        EndWave = false;
     }
 
     // Update is called once per frame
