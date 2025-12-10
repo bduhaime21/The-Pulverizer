@@ -28,7 +28,7 @@ public class PlayerLook : MonoBehaviour
         // Update rotation value by mouse y
         xRotation -= (mouseY * Time.deltaTime) * yMouseSens;
         // Clamp the rotation value
-        xRotation = Mathf.Clamp(xRotation, -80f, 80f);
+        xRotation = Mathf.Clamp(xRotation, -50f, 50f);
 
         // Move the transform
         playerCam.transform.localRotation = Quaternion.Euler(xRotation, 0, 0);

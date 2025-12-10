@@ -3,8 +3,7 @@ using UnityEngine.Animations.Rigging;
 
 public class AimDownSightController : MonoBehaviour
 {
-    public Rig RightArmRig;             // Rig used for the right arm
-    public Rig WeaponAimRig;            // Rig used for the weapon
+    public TwoBoneIKConstraint RightArmIK;
     public float ADSLerpSpeed = 5f;
 
     private InputManager inputManager;
@@ -21,11 +20,12 @@ public class AimDownSightController : MonoBehaviour
         if (inputManager.player.Aim.inProgress)
         {
             TargetWeight = 1f;
-        } else
+        }
+        else {
             TargetWeight = 0f;
+        }
 
         // Smoothly blend rig weight
-        RightArmRig.weight = Mathf.Lerp(RightArmRig.weight, TargetWeight, Time.deltaTime * ADSLerpSpeed);
-        WeaponAimRig.weight = Mathf.Lerp(RightArmRig.weight, TargetWeight, Time.deltaTime * ADSLerpSpeed);
+        RightArmIK.weight = Mathf.Lerp(RightArmIK.weight, TargetWeight, Time.deltaTime * ADSLerpSpeed);
     }
 }
