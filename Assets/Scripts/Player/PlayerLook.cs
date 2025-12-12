@@ -3,12 +3,18 @@ using UnityEngine;
 public class PlayerLook : MonoBehaviour
 {
     // Player references
+    [Header("References")]
     public Transform playerBody;
     public Camera playerCam;
 
     // Mouse values
+    [Header("Mouse Sensitivity")]
     public float yMouseSens = 20f;
     public float xMouseSens = 20f;
+
+    [Header("Camera Look Range")]
+    public float xCameraUp = 50f;
+    public float xCameraDown = -50f;
 
     // Rotation values
     private float xRotation = 0f;
@@ -28,7 +34,7 @@ public class PlayerLook : MonoBehaviour
         // Update rotation value by mouse y
         xRotation -= (mouseY * Time.deltaTime) * yMouseSens;
         // Clamp the rotation value
-        xRotation = Mathf.Clamp(xRotation, -50f, 50f);
+        xRotation = Mathf.Clamp(xRotation, xCameraDown, xCameraUp);
 
         // Move the transform
         playerCam.transform.localRotation = Quaternion.Euler(xRotation, 0, 0);

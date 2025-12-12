@@ -575,10 +575,9 @@ GameObject:
   - component: {fileID: 3285865332904371264}
   - component: {fileID: -7010406509161215755}
   - component: {fileID: 2966579407191250136}
-  - component: {fileID: 7491146965064924456}
   m_Layer: 0
   m_Name: M1911
-  m_TagString: Untagged
+  m_TagString: Weapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -636,8 +635,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd27fa37173cbca40834084278199891, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  OffsetPosition: {x: 0.2127, y: -0.035, z: 0.0657}
-  OffsetRotation: {x: 0, y: -90, z: -90}
+  offsetSocketPosition: {x: 0, y: -0.02, z: -0.059}
+  offsetSocketRotation: {x: 0, y: 180, z: 0}
+  offsetADSPosition: {x: 0.025, y: -0.2, z: 0.157}
 --- !u!114 &2966579407191250136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -693,28 +693,6 @@ MonoBehaviour:
     pitch: 3
     loop: 0
     source: {fileID: 0}
---- !u!95 &7491146965064924456
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7682426179919888097}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8159202614085986736
 GameObject:
   m_ObjectHideFlags: 0

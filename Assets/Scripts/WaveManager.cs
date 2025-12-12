@@ -71,7 +71,6 @@ public class WaveManager : MonoBehaviour
 
         if (SpawnPoint != null)
         {
-
             // Spawn the enemy object
             GameObject EnemyGO = EnemyPool.GetEnemy(SpawnPoint.position, Quaternion.identity);
             EnemyGO.GetComponent<EnemyController>().waveManager = this;
