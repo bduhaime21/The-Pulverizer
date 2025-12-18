@@ -8,6 +8,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 38164094893821623, guid: 01b54e83292c7b74c978a9624c205e16, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 668641086877788418, guid: 01b54e83292c7b74c978a9624c205e16, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1119384151155968987, guid: 01b54e83292c7b74c978a9624c205e16, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2460927472143857328, guid: 01b54e83292c7b74c978a9624c205e16, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3434449791061700981, guid: 01b54e83292c7b74c978a9624c205e16, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3508143530561572696, guid: 01b54e83292c7b74c978a9624c205e16, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -48,13 +68,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 45
       objectReference: {fileID: 0}
+    - target: {fileID: 4916094074177627981, guid: 01b54e83292c7b74c978a9624c205e16, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7682426179919888097, guid: 01b54e83292c7b74c978a9624c205e16, type: 3}
       propertyPath: m_Name
       value: Bennelli Prop
       objectReference: {fileID: 0}
     - target: {fileID: 7682426179919888097, guid: 01b54e83292c7b74c978a9624c205e16, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7682426179919888097, guid: 01b54e83292c7b74c978a9624c205e16, type: 3}
       propertyPath: m_TagString
       value: Weapon
+      objectReference: {fileID: 0}
+    - target: {fileID: 7840686965396461494, guid: 01b54e83292c7b74c978a9624c205e16, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 3285865332904371264, guid: 01b54e83292c7b74c978a9624c205e16, type: 3}

@@ -18,10 +18,10 @@ TagManager:
   - Target
   - Projectile
   - Weapon
-  - Player (head)
+  - PlayerBody
   - Interactable
   - Camera Collision
-  - FPS Arms
+  - ViewModel
   - 
   - 
   - 

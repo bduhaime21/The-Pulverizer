@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2246858513880606207}
   - component: {fileID: 2409654616799909937}
   - component: {fileID: 427997915569079562}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Pistol_E_Mag
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -100,7 +100,7 @@ GameObject:
   - component: {fileID: 986261034436514181}
   - component: {fileID: 1516226651130586557}
   - component: {fileID: 7636538708107747901}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Pistol_E_Receiver
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -187,7 +187,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5444577823814313955}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Bullet Spawnpoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -219,7 +219,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7109309398561965563}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Pivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -254,7 +254,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1559463992827279703}
   - component: {fileID: 4245763893244388504}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: RightHand Default
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -307,7 +307,7 @@ GameObject:
   - component: {fileID: 5247851135943260901}
   - component: {fileID: 2999772396723490544}
   - component: {fileID: 1829471345449260965}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Pistol_E_BarrelGuard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -395,7 +395,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4587579946069820716}
   - component: {fileID: 443558525060822027}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: LeftHand Default
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -410,13 +410,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4423010826551711627}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.5, y: -0.5, z: -0.5, w: 0.5}
-  m_LocalPosition: {x: 0.025, y: -0.0731, z: 0.0886}
+  m_LocalRotation: {x: -0.58603346, y: -0.39568272, z: -0.5860335, w: 0.39568272}
+  m_LocalPosition: {x: 0.0245, y: -0.0672, z: 0.1271}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2409469942008587479}
-  m_LocalEulerAnglesHint: {x: -90, y: -90, z: 0}
+  m_LocalEulerAnglesHint: {x: -111.946, y: -90, z: 0}
 --- !u!114 &443558525060822027
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -429,14 +429,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2d8418b0b9634b1892b0268dd9c2743, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Animation.Rigging::UnityEngine.Animations.Rigging.BoneRenderer
-  boneShape: 1
+  boneShape: 0
   drawBones: 1
   drawTripods: 0
-  boneSize: 3
+  boneSize: 3.01
   tripodSize: 1
   boneColor: {r: 0, g: 1, b: 0.18460178, a: 0.5}
   m_Transforms:
   - {fileID: 4587579946069820716}
+  - {fileID: 0}
 --- !u!1 &4916094074177627981
 GameObject:
   m_ObjectHideFlags: 0
@@ -446,7 +447,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4973771958597188651}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Gun Parts
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -485,7 +486,7 @@ GameObject:
   - component: {fileID: 8164163493315572098}
   - component: {fileID: 458662738915581682}
   - component: {fileID: 3342825395398490323}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Pistol_E_Bolt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -575,7 +576,8 @@ GameObject:
   - component: {fileID: 3285865332904371264}
   - component: {fileID: -7010406509161215755}
   - component: {fileID: 2966579407191250136}
-  m_Layer: 0
+  - component: {fileID: 1052934632296270704}
+  m_Layer: 10
   m_Name: M1911
   m_TagString: Weapon
   m_Icon: {fileID: 0}
@@ -592,7 +594,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_LocalScale: {x: 1.5, y: 1.4999998, z: 1.5000001}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7109309398561965563}
@@ -693,6 +695,28 @@ MonoBehaviour:
     pitch: 3
     loop: 0
     source: {fileID: 0}
+--- !u!95 &1052934632296270704
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7682426179919888097}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: cba74e7aa3b45a9459d73394608e1f24, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8159202614085986736
 GameObject:
   m_ObjectHideFlags: 0
@@ -704,7 +728,7 @@ GameObject:
   - component: {fileID: 8954117339003539716}
   - component: {fileID: 5734407412673396803}
   - component: {fileID: 4230455573371915853}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -793,7 +817,7 @@ GameObject:
   - component: {fileID: 2315663665904890982}
   - component: {fileID: 3845153785724997876}
   - component: {fileID: 6334448624096857321}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Pistol_E_Trigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -880,7 +904,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2409469942008587479}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Hand Targets
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -915,7 +939,7 @@ GameObject:
   - component: {fileID: 5563436826001912317}
   - component: {fileID: 857126256843976345}
   - component: {fileID: 8496321446299110478}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Pistol_E_Barrel
   m_TagString: Untagged
   m_Icon: {fileID: 0}

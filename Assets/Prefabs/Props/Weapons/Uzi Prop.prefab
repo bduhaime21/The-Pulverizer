@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1119384151155968987, guid: 728f0d47296542a4c8f69960cc855bf8, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2495841449841781463, guid: 728f0d47296542a4c8f69960cc855bf8, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -60,9 +64,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 45
       objectReference: {fileID: 0}
+    - target: {fileID: 4916094074177627981, guid: 728f0d47296542a4c8f69960cc855bf8, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7682426179919888097, guid: 728f0d47296542a4c8f69960cc855bf8, type: 3}
       propertyPath: m_Name
       value: Uzi Prop
+      objectReference: {fileID: 0}
+    - target: {fileID: 7682426179919888097, guid: 728f0d47296542a4c8f69960cc855bf8, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 3285865332904371264, guid: 728f0d47296542a4c8f69960cc855bf8, type: 3}

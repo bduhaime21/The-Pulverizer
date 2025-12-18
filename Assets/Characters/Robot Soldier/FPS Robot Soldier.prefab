@@ -825,6 +825,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8156646958284792213}
+  - {fileID: 3899644389397599246}
   m_Father: {fileID: 5102804767511364370}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &338482824292410547
@@ -1975,7 +1976,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6303897172768683963}
   - component: {fileID: 79701263293025356}
-  m_Layer: 6
+  m_Layer: 14
   m_Name: Robot_Soldier_Arms1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2046,7 +2047,7 @@ SkinnedMeshRenderer:
   m_SortingOrder: 0
   serializedVersion: 2
   m_Quality: 0
-  m_UpdateWhenOffscreen: 0
+  m_UpdateWhenOffscreen: 1
   m_SkinnedMotionVectors: 1
   m_Mesh: {fileID: 5700323464400502045, guid: 49d8a1f3a296e104eb1ae352502cecff, type: 3}
   m_Bones:
@@ -2316,12 +2317,12 @@ Transform:
   m_GameObject: {fileID: 4131068163218322339}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 1.7, z: 0.273}
+  m_LocalPosition: {x: 0, y: 1.7, z: 0.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1401779635312315143}
   - {fileID: 8004940858072444575}
-  - {fileID: 3899644389397599246}
   m_Father: {fileID: 29409947853724762}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &7037125872662238095
@@ -2363,7 +2364,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 13311
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -2399,7 +2400,8 @@ MonoBehaviour:
   m_RequiresDepthTextureOption: 2
   m_RequiresOpaqueTextureOption: 2
   m_CameraType: 0
-  m_Cameras: []
+  m_Cameras:
+  - {fileID: 319821575211500720}
   m_RendererIndex: -1
   m_VolumeLayerMask:
     serializedVersion: 2
@@ -2540,7 +2542,7 @@ MonoBehaviour:
     m_Root: {fileID: 2403527484857882075}
     m_Mid: {fileID: 5985355060300467125}
     m_Tip: {fileID: 5286854072087171077}
-    m_Target: {fileID: 0}
+    m_Target: {fileID: 2829059028349304900}
     m_Hint: {fileID: 2007901574759757772}
     m_TargetPositionWeight: 1
     m_TargetRotationWeight: 1
@@ -3269,7 +3271,8 @@ Transform:
   m_LocalPosition: {x: 0.2518, y: -0.0246, z: 0.1179}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
-  m_Children: []
+  m_Children:
+  - {fileID: 2902535193847450160}
   m_Father: {fileID: 2756454908656867268}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 90}
 --- !u!1 &5430773006749909540
@@ -3380,7 +3383,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1475631575649275374}
   - component: {fileID: 2510357902252079895}
-  m_Layer: 6
+  m_Layer: 11
   m_Name: Robot_Soldier_Legs2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3451,7 +3454,7 @@ SkinnedMeshRenderer:
   m_SortingOrder: 0
   serializedVersion: 2
   m_Quality: 0
-  m_UpdateWhenOffscreen: 0
+  m_UpdateWhenOffscreen: 1
   m_SkinnedMotionVectors: 1
   m_Mesh: {fileID: 3069851768799079571, guid: 49d8a1f3a296e104eb1ae352502cecff, type: 3}
   m_Bones:
@@ -3607,7 +3610,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8020676213771804835}
   - component: {fileID: 1229547070175188219}
-  m_Layer: 6
+  m_Layer: 14
   m_Name: Robot_Soldier_Arms2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3678,7 +3681,7 @@ SkinnedMeshRenderer:
   m_SortingOrder: 0
   serializedVersion: 2
   m_Quality: 0
-  m_UpdateWhenOffscreen: 0
+  m_UpdateWhenOffscreen: 1
   m_SkinnedMotionVectors: 1
   m_Mesh: {fileID: 1909601603269157886, guid: 49d8a1f3a296e104eb1ae352502cecff, type: 3}
   m_Bones:
@@ -3873,7 +3876,7 @@ GameObject:
   - component: {fileID: 3448219590657942930}
   - component: {fileID: 6164988567468983565}
   m_Layer: 6
-  m_Name: Robot Soldier
+  m_Name: FPS Robot Soldier
   m_TagString: Player
   m_Icon: {fileID: 7250588514170254948, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -3956,8 +3959,8 @@ MonoBehaviour:
   playerCam: {fileID: 7037125872662238095}
   yMouseSens: 20
   xMouseSens: 20
-  xCameraUp: 40
-  xCameraDown: -40
+  xCameraUp: 80
+  xCameraDown: -80
 --- !u!114 &2069144147452338004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4012,6 +4015,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97e429b80b66ceb4386063001a55bd29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
+  primaryWeapon: {fileID: 0}
 --- !u!114 &6164988567468983565
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4050,7 +4054,7 @@ Transform:
   m_GameObject: {fileID: 6214326210842321892}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 2.1175824e-22, w: 1}
-  m_LocalPosition: {x: 0.3, y: -0.22000003, z: -0.098}
+  m_LocalPosition: {x: 0.3, y: -0.2, z: 0.2}
   m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4207,11 +4211,11 @@ Transform:
   m_GameObject: {fileID: 6611568455980639530}
   serializedVersion: 2
   m_LocalRotation: {x: -0.5, y: -0.5, z: -0.5, w: 0.50000006}
-  m_LocalPosition: {x: 0.025, y: -0.2, z: 0.157}
+  m_LocalPosition: {x: -0.175, y: 0.04, z: 0.35}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2077189934701470701}
+  m_Father: {fileID: 1728540634132653240}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: -90}
 --- !u!1 &6637193042599908331
 GameObject:
@@ -4398,7 +4402,7 @@ GameObject:
   m_Component:
   - component: {fileID: 349319198335232291}
   - component: {fileID: 7276937975726255225}
-  m_Layer: 6
+  m_Layer: 11
   m_Name: Robot_Soldier_Feet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4469,7 +4473,7 @@ SkinnedMeshRenderer:
   m_SortingOrder: 0
   serializedVersion: 2
   m_Quality: 0
-  m_UpdateWhenOffscreen: 0
+  m_UpdateWhenOffscreen: 1
   m_SkinnedMotionVectors: 1
   m_Mesh: {fileID: -3805727702800822411, guid: 49d8a1f3a296e104eb1ae352502cecff, type: 3}
   m_Bones:
@@ -4672,7 +4676,7 @@ Transform:
   m_GameObject: {fileID: 7425101953279365597}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 2.1175824e-22, w: 1}
-  m_LocalPosition: {x: -0.238, y: -0.408, z: -0.131}
+  m_LocalPosition: {x: -0.3, y: -0.2, z: 0.2}
   m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4742,6 +4746,134 @@ Transform:
   - {fileID: 5870791191890254985}
   m_Father: {fileID: 2015386553852036625}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7644246240902161788
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1401779635312315143}
+  - component: {fileID: 319821575211500720}
+  - component: {fileID: 1527678142758119551}
+  m_Layer: 0
+  m_Name: Gun Camera
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1401779635312315143
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7644246240902161788}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2077189934701470701}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!20 &319821575211500720
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7644246240902161788}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 4
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 12
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.01
+  far clip plane: 3000
+  field of view: 90
+  orthographic: 0
+  orthographic size: 5
+  m_Depth: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 17408
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 0
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!114 &1527678142758119551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7644246240902161788}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 1
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 1
+  m_Antialiasing: 1
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1 &7646856810743601845
 GameObject:
   m_ObjectHideFlags: 0
@@ -4965,7 +5097,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6966561541811060963}
   - component: {fileID: 2299580476994930611}
-  m_Layer: 6
+  m_Layer: 11
   m_Name: Robot_Soldier_Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5036,7 +5168,7 @@ SkinnedMeshRenderer:
   m_SortingOrder: 0
   serializedVersion: 2
   m_Quality: 0
-  m_UpdateWhenOffscreen: 0
+  m_UpdateWhenOffscreen: 1
   m_SkinnedMotionVectors: 1
   m_Mesh: {fileID: -5198303329779848278, guid: 49d8a1f3a296e104eb1ae352502cecff, type: 3}
   m_Bones:
@@ -5287,7 +5419,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4391761843280707399}
   - component: {fileID: 1653695347799595347}
-  m_Layer: 6
+  m_Layer: 11
   m_Name: Robot_Soldier_Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5358,7 +5490,7 @@ SkinnedMeshRenderer:
   m_SortingOrder: 0
   serializedVersion: 2
   m_Quality: 0
-  m_UpdateWhenOffscreen: 0
+  m_UpdateWhenOffscreen: 1
   m_SkinnedMotionVectors: 1
   m_Mesh: {fileID: -41317662493893181, guid: 49d8a1f3a296e104eb1ae352502cecff, type: 3}
   m_Bones:
@@ -5673,8 +5805,8 @@ MonoBehaviour:
         transform: {fileID: 0}
         weight: 0
     m_Offset: {x: 0, y: 0, z: 0}
-    m_MinLimit: -180
-    m_MaxLimit: 180
+    m_MinLimit: -30
+    m_MaxLimit: 40
     m_AimAxis: 4
     m_UpAxis: 2
     m_WorldUpType: 0
@@ -5781,3 +5913,66 @@ Transform:
   - {fileID: 8969033425417567829}
   m_Father: {fileID: 653946617658311709}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1794840123291845992
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5337971117663392445}
+    m_Modifications:
+    - target: {fileID: 3508143530561572696, guid: a461b04be513e9e4da7ab09dc2ec54c0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 3508143530561572696, guid: a461b04be513e9e4da7ab09dc2ec54c0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.059
+      objectReference: {fileID: 0}
+    - target: {fileID: 3508143530561572696, guid: a461b04be513e9e4da7ab09dc2ec54c0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 3508143530561572696, guid: a461b04be513e9e4da7ab09dc2ec54c0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3508143530561572696, guid: a461b04be513e9e4da7ab09dc2ec54c0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3508143530561572696, guid: a461b04be513e9e4da7ab09dc2ec54c0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3508143530561572696, guid: a461b04be513e9e4da7ab09dc2ec54c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3508143530561572696, guid: a461b04be513e9e4da7ab09dc2ec54c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3508143530561572696, guid: a461b04be513e9e4da7ab09dc2ec54c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7682426179919888097, guid: a461b04be513e9e4da7ab09dc2ec54c0, type: 3}
+      propertyPath: m_Name
+      value: M1911
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a461b04be513e9e4da7ab09dc2ec54c0, type: 3}
+--- !u!4 &2829059028349304900 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4587579946069820716, guid: a461b04be513e9e4da7ab09dc2ec54c0, type: 3}
+  m_PrefabInstance: {fileID: 1794840123291845992}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2902535193847450160 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3508143530561572696, guid: a461b04be513e9e4da7ab09dc2ec54c0, type: 3}
+  m_PrefabInstance: {fileID: 1794840123291845992}
+  m_PrefabAsset: {fileID: 0}
