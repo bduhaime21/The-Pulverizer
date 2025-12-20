@@ -576,7 +576,6 @@ GameObject:
   - component: {fileID: 3285865332904371264}
   - component: {fileID: -7010406509161215755}
   - component: {fileID: 2966579407191250136}
-  - component: {fileID: 1052934632296270704}
   m_Layer: 10
   m_Name: M1911
   m_TagString: Weapon
@@ -697,28 +696,6 @@ MonoBehaviour:
     pitch: 3
     loop: 0
     source: {fileID: 0}
---- !u!95 &1052934632296270704
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7682426179919888097}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: cba74e7aa3b45a9459d73394608e1f24, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8159202614085986736
 GameObject:
   m_ObjectHideFlags: 0
