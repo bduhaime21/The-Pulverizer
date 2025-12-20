@@ -593,7 +593,7 @@ Transform:
   m_GameObject: {fileID: 7682426179919888097}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.1915, y: -0.0185, z: 0.0834}
   m_LocalScale: {x: 1.5, y: 1.4999998, z: 1.5000001}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -637,9 +637,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd27fa37173cbca40834084278199891, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  offsetSocketPosition: {x: 0, y: -0.02, z: -0.059}
+  offsetSocketPosition: {x: 0.1915, y: -0.0185, z: 0.0834}
   offsetSocketRotation: {x: 0, y: 180, z: 0}
-  offsetADSPosition: {x: 0.025, y: -0.2, z: 0.157}
+  offsetAimPosition: {x: 0.02, y: -0.15000002, z: 0.2}
+  offsetHipfirePosition: {x: 0.1, y: -0.24, z: 0.11999998}
+  offsetWeaponMultiAim: {x: 0, y: 2.25, z: 0.3}
 --- !u!114 &2966579407191250136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -744,8 +746,8 @@ Transform:
   m_GameObject: {fileID: 8159202614085986736}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.464}
-  m_LocalScale: {x: 0.02, y: 0.02, z: 1}
+  m_LocalPosition: {x: 0.000000042219988, y: 0.000000038383586, z: 0.93066686}
+  m_LocalScale: {x: 0.02, y: 0.02, z: 1.86}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5444577823814313955}
