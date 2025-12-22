@@ -244,58 +244,6 @@ Transform:
   - {fileID: 2409469942008587479}
   m_Father: {fileID: 3508143530561572696}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2658580071070929250
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1559463992827279703}
-  - component: {fileID: 4245763893244388504}
-  m_Layer: 10
-  m_Name: RightHand Default
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1559463992827279703
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2658580071070929250}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.05, z: 0.0356}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2409469942008587479}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4245763893244388504
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2658580071070929250}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b2d8418b0b9634b1892b0268dd9c2743, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Animation.Rigging::UnityEngine.Animations.Rigging.BoneRenderer
-  boneShape: 1
-  drawBones: 1
-  drawTripods: 0
-  boneSize: 3
-  tripodSize: 1
-  boneColor: {r: 0, g: 0, b: 1, a: 0.5}
-  m_Transforms:
-  - {fileID: 1559463992827279703}
 --- !u!1 &3137137354506258051
 GameObject:
   m_ObjectHideFlags: 0
@@ -637,7 +585,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   offsetSocketPosition: {x: 0.1915, y: -0.0185, z: 0.0834}
-  offsetSocketRotation: {x: 0, y: 180, z: 0}
+  offsetSocketRotation: {x: 0, y: -90, z: -90}
   offsetAimPosition: {x: 0.02, y: -0.15000002, z: 0.2}
   offsetHipfirePosition: {x: 0.1, y: -0.24, z: 0.11999998}
   offsetWeaponMultiAim: {x: 0, y: 2.25, z: 0.3}
@@ -903,7 +851,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1559463992827279703}
   - {fileID: 4587579946069820716}
   m_Father: {fileID: 7109309398561965563}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

@@ -785,7 +785,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3899644389397599246}
   - {fileID: 8156646958284792213}
   m_Father: {fileID: 5102804767511364370}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1060,7 +1059,7 @@ MonoBehaviour:
       m_Item7:
         transform: {fileID: 0}
         weight: 0
-    m_Offset: {x: 0, y: 2.25, z: 0.3}
+    m_Offset: {x: 0, y: 3.5, z: 0.8}
     m_MinLimit: -45
     m_MaxLimit: 45
     m_AimAxis: 0
@@ -2378,6 +2377,7 @@ Transform:
   m_Children:
   - {fileID: 1401779635312315143}
   - {fileID: 8004940858072444575}
+  - {fileID: 3899644389397599246}
   m_Father: {fileID: 29409947853724762}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &7037125872662238095
@@ -4275,7 +4275,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1728540634132653240}
+  m_Father: {fileID: 2077189934701470701}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: -90}
 --- !u!1 &6637193042599908331
 GameObject:
@@ -4878,7 +4878,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 17408
+    m_Bits: 1024
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
