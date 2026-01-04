@@ -17,11 +17,11 @@ TagManager:
   - Enemy
   - Target
   - Projectile
-  - Weapon
+  - 
   - PlayerBody
   - Interactable
   - Camera Collision
-  - ViewModel
+  - FP View
   - 
   - 
   - 

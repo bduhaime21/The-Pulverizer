@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5444577823814313955}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: Bullet Spawnpoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 3580544864372274658}
   - component: {fileID: 3587337196845553096}
   - component: {fileID: 3597579284699754354}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Stock_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 3580752158321299108}
   - component: {fileID: 3587489941590346144}
   - component: {fileID: 3597826365707034506}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Bolt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -221,7 +221,7 @@ GameObject:
   - component: {fileID: 3580795508254425986}
   - component: {fileID: 3587289807694714068}
   - component: {fileID: 3597794670839315936}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Magazin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -310,7 +310,7 @@ GameObject:
   - component: {fileID: 3580136222318050678}
   - component: {fileID: 3587106381091290890}
   - component: {fileID: 3597641500664411218}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Stock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -400,7 +400,7 @@ GameObject:
   - component: {fileID: 3580044156962131906}
   - component: {fileID: 3587020946324240968}
   - component: {fileID: 3597115383333109570}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -489,7 +489,7 @@ GameObject:
   - component: {fileID: 3580878513762135754}
   - component: {fileID: 3587514801773777398}
   - component: {fileID: 3596875296288518442}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Trigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -576,7 +576,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 706201799940673592}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Hand Target
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -610,7 +610,7 @@ GameObject:
   - component: {fileID: 6992627354450441457}
   - component: {fileID: 411119073219823900}
   - component: {fileID: 6374378643827877209}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -697,7 +697,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4973771958597188651}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: Gun Parts
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -736,7 +736,7 @@ GameObject:
   - component: {fileID: 3285865332904371264}
   - component: {fileID: 2495841449841781463}
   - component: {fileID: 2966579407191250136}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: Uzi
   m_TagString: Weapon
   m_Icon: {fileID: 0}
@@ -798,9 +798,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd27fa37173cbca40834084278199891, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  offsetSocketPosition: {x: 0.16, y: -0.037, z: 0.102}
+  offsetSocketPosition: {x: 0.16710542, y: -0.05146084, z: 0.07060291}
   offsetSocketRotation: {x: 0, y: -90, z: -90}
-  offsetAimPosition: {x: 0.038, y: -0.19000001, z: 0.193}
+  offsetAimPosition: {x: 0.038, y: -0.19000001, z: 0.21999995}
   offsetHipfirePosition: {x: 0.1, y: -0.24, z: 0.11999998}
   offsetWeaponMultiAim: {x: 0, y: 3.15, z: 0.8}
 --- !u!114 &2966579407191250136
@@ -868,7 +868,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5135238978847700260}
   - component: {fileID: 3982537371667271785}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: LeftHand Default
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -883,13 +883,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8556963129484902907}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.91057354, y: -0.21651095, z: -0.3425561, w: 0.08145102}
-  m_LocalPosition: {x: 0.0775, y: -0.0551, z: 0.0651}
+  m_LocalRotation: {x: -0.93350095, y: 0.016904691, z: -0.357709, w: -0.018291347}
+  m_LocalPosition: {x: 0.039963193, y: -0.13789159, z: 0.13645563}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 706201799940673592}
-  m_LocalEulerAnglesHint: {x: -17.258, y: -218.048, z: 159.24}
+  m_LocalEulerAnglesHint: {x: 362.651, y: 138.092, z: 181.06}
 --- !u!114 &3982537371667271785
 MonoBehaviour:
   m_ObjectHideFlags: 0

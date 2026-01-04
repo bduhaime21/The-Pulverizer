@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5444577823814313955}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: Bullet Spawnpoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 3819913907635897534}
   - component: {fileID: 3848903884350081794}
   - component: {fileID: 3837482523622822650}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Magazin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 3826978306882512200}
   - component: {fileID: 3847307302625767110}
   - component: {fileID: 3838777011948850738}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -220,7 +220,7 @@ GameObject:
   - component: {fileID: 3827219555259406286}
   - component: {fileID: 3848072775941808180}
   - component: {fileID: 3837145279572606948}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Bolt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -309,7 +309,7 @@ GameObject:
   - component: {fileID: 3819648129226356850}
   - component: {fileID: 3848236895176751226}
   - component: {fileID: 3837318141865072780}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Trigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -396,7 +396,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4973771958597188651}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: Gun Parts
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -434,7 +434,7 @@ GameObject:
   - component: {fileID: 4932949633205285112}
   - component: {fileID: 4904079876488982084}
   - component: {fileID: 4911236776154896716}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: ELCAN
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -525,7 +525,7 @@ GameObject:
   - component: {fileID: 2495841449841781463}
   - component: {fileID: 2966579407191250136}
   - component: {fileID: 6409314087243937142}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: M107
   m_TagString: Weapon
   m_Icon: {fileID: 0}
@@ -588,7 +588,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   offsetSocketPosition: {x: 0, y: 0, z: 0}
   offsetSocketRotation: {x: 0, y: 0, z: 0}
-  offsetADSPosition: {x: 0, y: 0, z: 0}
+  offsetAimPosition: {x: 0, y: 0, z: 0}
+  offsetHipfirePosition: {x: 0, y: 0, z: 0}
+  offsetWeaponMultiAim: {x: 0, y: 0, z: 0}
 --- !u!114 &2966579407191250136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -658,4 +660,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   offsetSocketPosition: {x: 0, y: 0, z: 0}
   offsetSocketRotation: {x: 0, y: 0, z: 0}
-  offsetADSPosition: {x: 0, y: 0, z: 0}
+  offsetAimPosition: {x: 0, y: 0, z: 0}
+  offsetHipfirePosition: {x: 0, y: 0, z: 0}
+  offsetWeaponMultiAim: {x: 0, y: 0, z: 0}

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2246858513880606207}
   - component: {fileID: 2409654616799909937}
   - component: {fileID: 427997915569079562}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: Pistol_E_Mag
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -100,7 +100,7 @@ GameObject:
   - component: {fileID: 986261034436514181}
   - component: {fileID: 1516226651130586557}
   - component: {fileID: 7636538708107747901}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: Pistol_E_Receiver
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -187,7 +187,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5444577823814313955}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: Bullet Spawnpoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -219,7 +219,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7109309398561965563}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: Pivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -255,7 +255,7 @@ GameObject:
   - component: {fileID: 5247851135943260901}
   - component: {fileID: 2999772396723490544}
   - component: {fileID: 1829471345449260965}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: Pistol_E_BarrelGuard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -343,7 +343,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4587579946069820716}
   - component: {fileID: 443558525060822027}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: LeftHand Default
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -395,7 +395,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4973771958597188651}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: Gun Parts
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -434,7 +434,7 @@ GameObject:
   - component: {fileID: 8164163493315572098}
   - component: {fileID: 458662738915581682}
   - component: {fileID: 3342825395398490323}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: Pistol_E_Bolt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -524,7 +524,7 @@ GameObject:
   - component: {fileID: 3285865332904371264}
   - component: {fileID: -7010406509161215755}
   - component: {fileID: 2966579407191250136}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: M1911
   m_TagString: Weapon
   m_Icon: {fileID: 0}
@@ -655,7 +655,7 @@ GameObject:
   - component: {fileID: 8954117339003539716}
   - component: {fileID: 5734407412673396803}
   - component: {fileID: 4230455573371915853}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -744,7 +744,7 @@ GameObject:
   - component: {fileID: 2315663665904890982}
   - component: {fileID: 3845153785724997876}
   - component: {fileID: 6334448624096857321}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: Pistol_E_Trigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -831,7 +831,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2409469942008587479}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: Hand Targets
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -865,7 +865,7 @@ GameObject:
   - component: {fileID: 5563436826001912317}
   - component: {fileID: 857126256843976345}
   - component: {fileID: 8496321446299110478}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: Pistol_E_Barrel
   m_TagString: Untagged
   m_Icon: {fileID: 0}

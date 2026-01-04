@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 519633097349779166}
   - component: {fileID: 526908728475043224}
   - component: {fileID: 534513254642055350}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -100,7 +100,7 @@ GameObject:
   - component: {fileID: 515968307722360498}
   - component: {fileID: 522469111314486720}
   - component: {fileID: 534437540537693902}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Trigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -189,7 +189,7 @@ GameObject:
   - component: {fileID: 515663016910386680}
   - component: {fileID: 526622973784598954}
   - component: {fileID: 534248249294062964}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Mag
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -278,7 +278,7 @@ GameObject:
   - component: {fileID: 519753471361329494}
   - component: {fileID: 522489465636221242}
   - component: {fileID: 534977578536582808}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Sight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -367,7 +367,7 @@ GameObject:
   - component: {fileID: 515830946951953154}
   - component: {fileID: 526890164649888276}
   - component: {fileID: 534464247957900454}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Bolt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -456,7 +456,7 @@ GameObject:
   - component: {fileID: 519748409376481820}
   - component: {fileID: 526234363558848866}
   - component: {fileID: 534241415276070732}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Rear_Sight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -543,7 +543,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5444577823814313955}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: Bullet Spawnpoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -574,7 +574,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4973771958597188651}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: Gun Parts
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -612,7 +612,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8684160872376660472}
   - component: {fileID: 3799942200897567564}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: LeftHand Default
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -667,7 +667,7 @@ GameObject:
   - component: {fileID: 414706556936889408}
   - component: {fileID: 2966579407191250136}
   - component: {fileID: -7288437993572579221}
-  m_Layer: 10
+  m_Layer: 14
   m_Name: M4
   m_TagString: Weapon
   m_Icon: {fileID: 0}
@@ -731,7 +731,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   offsetSocketPosition: {x: 0, y: 0, z: 0}
   offsetSocketRotation: {x: 0, y: 0, z: 0}
-  offsetADSPosition: {x: 0, y: 0, z: 0}
+  offsetAimPosition: {x: 0, y: 0, z: 0}
+  offsetHipfirePosition: {x: 0, y: 0, z: 0}
+  offsetWeaponMultiAim: {x: 0, y: 0, z: 0}
 --- !u!114 &2966579407191250136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -801,7 +803,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   offsetSocketPosition: {x: 0, y: 0, z: 0}
   offsetSocketRotation: {x: 0, y: 0, z: 0}
-  offsetADSPosition: {x: 0, y: 0, z: 0}
+  offsetAimPosition: {x: 0, y: 0, z: 0}
+  offsetHipfirePosition: {x: 0, y: 0, z: 0}
+  offsetWeaponMultiAim: {x: 0, y: 0, z: 0}
 --- !u!1 &8139214682358198934
 GameObject:
   m_ObjectHideFlags: 0
@@ -811,7 +815,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1910975716565736760}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Hand Target
   m_TagString: Untagged
   m_Icon: {fileID: 0}
