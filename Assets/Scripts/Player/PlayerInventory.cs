@@ -2,27 +2,39 @@ using UnityEngine;
 
 public class PlayerInventory : MonoBehaviour
 {
-    public GameObject primaryWeapon;
+    [Header("Static References")]
+    public Transform weaponSocket;
+    public AnimationManager animManager;
 
-    private bool isHoldingGun = false;
+    [Header("Dynamic References")]
+    public GameObject primaryWeapon;
+    public GameObject secondaryWeapon;
+
+    private bool hasPrimaryGun = false;
+    private bool hasSecondaryGun = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        SetPrimaryWeapon();
     }
 
     public void SetPrimaryWeapon()
     {
-        if (isHoldingGun == false)
+        if (hasPrimaryGun == false)
         {
+            GameObject primaryWeaponObj = Instantiate(primaryWeapon, weaponSocket);
+            hasPrimaryGun = true;
 
+            animManager.SetWeaponOffset(primaryWeapon);
+        }
+    }
+
+    public void SetSecondaryWeapon()
+    {
+        if (hasSecondaryGun == false)
+        {
+            // Attach the gun game object to the player's weapon socket location
         }
     }
 }

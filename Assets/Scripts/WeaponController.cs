@@ -3,33 +3,34 @@ using UnityEngine;
 
 public class WeaponController : MonoBehaviour
 {
-    [Header("References")]
-    public Transform[] BulletSpawns;    // spawn location for bullet
-    public GameObject BulletPrefab;     // bullet object prefab
-    public AudioManager AudioManager;   // REF to play sound effects for guns
-    public WeaponOffset Offset;         // REF to adjust gun positions for ADS and hipfire
+    [Header("Static References")]
+    public Transform[] bulletSpawn;     // spawn location for the bullet
+    public GameObject bulletPrefab;     // bullet object prefab
+    public Transform leftHandTrans;    // Transform for the left hand target
 
-    [Header("General")]
+    [Header("Private References")]
+    private AudioManager audioManager;   // REF to play sound effects for guns
+    private WeaponOffset weaponOffset;   // REF to adjust gun positions for ADS and hipfire
+
+    [Header("Weapon Settings")]
     public FiringMode CurrentShootingMode;      // firing mode of the gun
     public int MagazineSize;                    // gun's magazine size + 1 for the chamber
     public int AmmoReserveSize;                 // ammo size in the ammo reserve
     public float FireRate;                      // how fast the gun can fire
     public float ReloadTime = 1.5f;             // how long it takes to reload
 
-    [Tooltip("Private")]
+    [Header("Burst Info")]
+    public int BulletsPerBurst = 3;     // amount for each burst
+    public int BulletsPerSpread = 5;    // amount for each spread
+
+    [Header("UI")]
+    public UserInterfaceManager HUD;    // REF for UI changes
+
+    [Header("Private")]
+    private int BurstBulletsLeft;       // amount left for the burst
     private int CurrentAmmo;            // amount ready to be fired
     private int CurrentAmmoReserve;     // amount in the ammo reserve
 
-    [Header("Bullet")]
-    public int BulletsPerBurst = 3;     // amount for each burst
-    public int BulletsPerSpread = 5;    // amount for each spread
-    [Tooltip("Private")]
-    private int BurstBulletsLeft;       // amount left for the burst
-
-    [Header("UI")]
-    public UserInterfaceManager HUD;      // REF for UI changes
-
-    [Tooltip("Private")]
     private bool IsReloading = false;       // if player reloading
     private bool AllowReset = true;         // if allowed to shoot again
     private bool IsShooting;                // if currently shooting
@@ -53,6 +54,9 @@ public class WeaponController : MonoBehaviour
         BurstBulletsLeft = BulletsPerBurst;
         // set HUD reference
         HUD = UserInterfaceManager.Instance;
+
+        audioManager = this.GetComponent<AudioManager>();
+        weaponOffset = this.GetComponent<WeaponOffset>();
     }
 
     // start is called once before the first execution of Update after the MonoBehaviour is created
@@ -119,18 +123,18 @@ public class WeaponController : MonoBehaviour
         if (CurrentShootingMode != FiringMode.Spread)
         {
             // Spawn bullet
-            GameObject projectile = Instantiate(BulletPrefab, BulletSpawns[0].position, BulletSpawns[0].rotation);
-            AudioManager.Play("Fire");  // Play fire audio
+            GameObject projectile = Instantiate(bulletPrefab, bulletSpawn[0].position, bulletSpawn[0].rotation);
+            audioManager.Play("Fire");  // Play fire audio
             projectile.transform.SetParent(null);   // Unparent object
         }
         else
         {
-            AudioManager.Play("Fire");  // Play fire audio
+            audioManager.Play("Fire");  // Play fire audio
 
-            for (int SpreadIndex = 0; SpreadIndex < BulletSpawns.Length - 1; SpreadIndex++)
+            for (int SpreadIndex = 0; SpreadIndex < bulletSpawn.Length - 1; SpreadIndex++)
             {
                 // Spawn bullet
-                GameObject projectile = Instantiate(BulletPrefab, BulletSpawns[SpreadIndex].position, BulletSpawns[SpreadIndex].rotation);
+                GameObject projectile = Instantiate(bulletPrefab, bulletSpawn[SpreadIndex].position, bulletSpawn[SpreadIndex].rotation);
                 projectile.transform.SetParent(null);   // Unparent object
             }
         }
@@ -163,7 +167,7 @@ public class WeaponController : MonoBehaviour
         IsReloading = true;
         ReadyToFire = false;
 
-        AudioManager.Play("Mag unload");
+        audioManager.Play("Mag unload");
         UpdateCurrentAmmoUI(0);
 
         if (CurrentAmmoReserve >= MagazineSize)
@@ -179,11 +183,11 @@ public class WeaponController : MonoBehaviour
 
         yield return new WaitForSeconds(reloadTime);
 
-        AudioManager.Play("Mag insert");
+        audioManager.Play("Mag insert");
         UpdateCurrentAmmoUI(CurrentAmmo);
 
         yield return new WaitForSeconds(0.5f);
-        AudioManager.Play("Chamber slide");
+        audioManager.Play("Chamber slide");
         yield return new WaitForSeconds(0.8f);
         ReadyToFire = true;
         IsReloading = false;
@@ -193,7 +197,7 @@ public class WeaponController : MonoBehaviour
     IEnumerator DryFireSound(float delayTime)
     {
         // Play empty mag sound
-        AudioManager.Play("Dry fire");
+        audioManager.Play("Dry fire");
 
         yield return new WaitForSeconds(delayTime);
         Invoke(nameof(ResetShot), FireRate);

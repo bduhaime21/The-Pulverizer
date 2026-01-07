@@ -3,21 +3,23 @@ using UnityEngine.Animations.Rigging;
 
 public class AnimationManager : MonoBehaviour
 {
-    [Header("References")]
+    [Header("Static References")]
     public TwoBoneIKConstraint rightArmIK;
+    public TwoBoneIKConstraint leftHandIK;
     public MultiAimConstraint weaponMultiAimConstraint;
     public Transform rightHandTarget;
     public Animator animator;
     public WeaponOffset weaponOffset;
 
-    [Header("Other")]
+    [Header("Animation Settings")]
     public float aimWeightSpeed = 5f;
     public float aimInterpSpeed = 2f;
 
+    [Header("Private References")]
     private InputManager inputManager;
 
+    [Header("Private")]
     private float targetWeight = 0f;
-
     private Vector3 rightHandTargetPos;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -25,6 +27,7 @@ public class AnimationManager : MonoBehaviour
     {
         inputManager = GetComponent<InputManager>();
         SetMultiAimOffset(weaponOffset.offsetWeaponMultiAim);
+        // Set the left arm IK source target to the weapon left hand target
     }
 
     void Update()
@@ -55,5 +58,10 @@ public class AnimationManager : MonoBehaviour
         var data = weaponMultiAimConstraint.data;
         data.offset = offset;
         weaponMultiAimConstraint.data = data;
+    }
+
+    public void SetWeaponOffset(GameObject weaponObj)
+    {
+        weaponOffset = weaponObj.GetComponent<WeaponOffset>();
     }
 }

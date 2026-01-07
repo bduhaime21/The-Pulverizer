@@ -86,7 +86,6 @@ public class WaveManager : MonoBehaviour
         UIManager.UpdateScoreText(score);
     }
 
-
     public void KilledEnemy()
     {
         if (TargetsAlive > 0)
