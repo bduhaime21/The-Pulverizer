@@ -3,12 +3,16 @@ using UnityEngine;
 public class PlayerInventory : MonoBehaviour
 {
     [Header("Static References")]
-    public Transform weaponSocket;
     public AnimationManager animManager;
+    public Transform weaponSocket;
 
     [Header("Dynamic References")]
-    public GameObject primaryWeapon;
+    public GameObject currentWeapon;
     public GameObject secondaryWeapon;
+
+    /*------------------------
+         *** PRIVATE ***
+    ------------------------*/
 
     private bool hasPrimaryGun = false;
     private bool hasSecondaryGun = false;
@@ -16,20 +20,32 @@ public class PlayerInventory : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
-        SetPrimaryWeapon();
+        
+
+        // Set the current weapon
+        SetCurrentWeapon();
     }
 
-    public void SetPrimaryWeapon()
+    // Set the current weapon
+    public void SetCurrentWeapon()
     {
         if (hasPrimaryGun == false)
         {
-            GameObject primaryWeaponObj = Instantiate(primaryWeapon, weaponSocket);
+            Instantiate(currentWeapon, weaponSocket);
             hasPrimaryGun = true;
 
-            animManager.SetWeaponOffset(primaryWeapon);
+            // Set the weapon offset reference in AnimationManager
+            animManager.GetWeaponOffset(currentWeapon);
+
+            // Set the weapon socket transform
+            animManager.SetWeaponSocketTransform();
+
+            // Set the left hand transform
+            //animManager.SetLeftHandTransform();
         }
     }
 
+    // Set the secondary weapon
     public void SetSecondaryWeapon()
     {
         if (hasSecondaryGun == false)

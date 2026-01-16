@@ -559,7 +559,7 @@ Transform:
   m_GameObject: {fileID: 1119384151155968987}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: 0, y: 0.06, z: -0.42}
+  m_LocalPosition: {x: 0, y: 0.06, z: -0.3459}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -602,58 +602,6 @@ Transform:
   - {fileID: 519633097349779166}
   m_Father: {fileID: 3508143530561572696}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &5336637827373374977
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8684160872376660472}
-  - component: {fileID: 3799942200897567564}
-  m_Layer: 14
-  m_Name: LeftHand Default
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8684160872376660472
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5336637827373374977}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.531416, y: -0.52953655, z: -0.4657679, w: 0.46930632}
-  m_LocalPosition: {x: 0.03, y: 0.031, z: -0.084}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1910975716565736760}
-  m_LocalEulerAnglesHint: {x: -82.782, y: -179.089, z: 89.4}
---- !u!114 &3799942200897567564
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5336637827373374977}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b2d8418b0b9634b1892b0268dd9c2743, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Animation.Rigging::UnityEngine.Animations.Rigging.BoneRenderer
-  boneShape: 1
-  drawBones: 1
-  drawTripods: 0
-  boneSize: 3
-  tripodSize: 1
-  boneColor: {r: 0, g: 1, b: 0.18460178, a: 0.5}
-  m_Transforms:
-  - {fileID: 8684160872376660472}
 --- !u!1 &7682426179919888097
 GameObject:
   m_ObjectHideFlags: 0
@@ -666,7 +614,6 @@ GameObject:
   - component: {fileID: 3285865332904371264}
   - component: {fileID: 414706556936889408}
   - component: {fileID: 2966579407191250136}
-  - component: {fileID: -7288437993572579221}
   m_Layer: 14
   m_Name: M4
   m_TagString: Weapon
@@ -687,7 +634,6 @@ Transform:
   m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 1910975716565736760}
   - {fileID: 4973771958597188651}
   - {fileID: 5444577823814313955}
   m_Father: {fileID: 0}
@@ -704,19 +650,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a980f2f25e79fc14486811f277b005ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BulletSpawns:
+  bulletSpawn:
   - {fileID: 5444577823814313955}
-  BulletPrefab: {fileID: 7562266323820532339, guid: 0dd1591a1f5a3ff48a2b0be3209204f1, type: 3}
-  AudioManager: {fileID: 2966579407191250136}
-  Offset: {fileID: 414706556936889408}
+  bulletPrefab: {fileID: 7562266323820532339, guid: 0dd1591a1f5a3ff48a2b0be3209204f1, type: 3}
   CurrentShootingMode: 2
   MagazineSize: 32
   AmmoReserveSize: 380
   FireRate: 0.14
   ReloadTime: 1.5
+  isRifle: 0
   BulletsPerBurst: 3
   BulletsPerSpread: 5
-  HUD: {fileID: 0}
 --- !u!114 &414706556936889408
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -729,11 +673,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd27fa37173cbca40834084278199891, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  offsetSocketPosition: {x: 0, y: 0, z: 0}
-  offsetSocketRotation: {x: 0, y: 0, z: 0}
-  offsetAimPosition: {x: 0, y: 0, z: 0}
-  offsetHipfirePosition: {x: 0, y: 0, z: 0}
-  offsetWeaponMultiAim: {x: 0, y: 0, z: 0}
+  weaponSocketPosition: {x: 0.35000017, y: -0.03699995, z: 0.10200001}
+  weaponSocketRotation: {x: -0.49999997, y: 0.49999997, z: 0.49999997, w: -0.49999997}
+  rightHandAimPosition: {x: 0.037, y: -0.267, z: 0.046}
+  rightHandHipfirePosition: {x: 0.13, y: -0.372, z: 0.14000003}
+  leftHandAimPosition: {x: 0.185, y: -0.094, z: 0.089}
+  leftHandAimRotation: {x: 0, y: 0, z: 0, w: 0}
+  weaponRigOffset: {x: 0, y: 5.7, z: 0.8}
 --- !u!114 &2966579407191250136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -789,52 +735,3 @@ MonoBehaviour:
     pitch: 3
     loop: 0
     source: {fileID: 0}
---- !u!114 &-7288437993572579221
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7682426179919888097}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dd27fa37173cbca40834084278199891, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  offsetSocketPosition: {x: 0, y: 0, z: 0}
-  offsetSocketRotation: {x: 0, y: 0, z: 0}
-  offsetAimPosition: {x: 0, y: 0, z: 0}
-  offsetHipfirePosition: {x: 0, y: 0, z: 0}
-  offsetWeaponMultiAim: {x: 0, y: 0, z: 0}
---- !u!1 &8139214682358198934
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1910975716565736760}
-  m_Layer: 14
-  m_Name: Hand Target
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1910975716565736760
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8139214682358198934}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 8684160872376660472}
-  m_Father: {fileID: 3508143530561572696}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

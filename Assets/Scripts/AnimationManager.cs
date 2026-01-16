@@ -4,30 +4,43 @@ using UnityEngine.Animations.Rigging;
 public class AnimationManager : MonoBehaviour
 {
     [Header("Static References")]
-    public TwoBoneIKConstraint rightArmIK;
-    public TwoBoneIKConstraint leftHandIK;
-    public MultiAimConstraint weaponMultiAimConstraint;
-    public Transform rightHandTarget;
     public Animator animator;
+    public Transform weaponSocket;
+
+    [Header("Animator Right Hand")]
+    public TwoBoneIKConstraint rightArmIK;
+    public Transform rightHandTarget;
+
+    [Header("Animator Left Hand")]
+    public TwoBoneIKConstraint leftHandIK;
+    public Transform leftHandTarget;
+
+    [Header("Animator Weapon")]
+    public MultiAimConstraint weaponAimMultiAimConstraint;
+
+    [Header("Dynamic References")]
     public WeaponOffset weaponOffset;
 
-    [Header("Animation Settings")]
+    [Header("Animation")]
     public float aimWeightSpeed = 5f;
     public float aimInterpSpeed = 2f;
 
-    [Header("Private References")]
-    private InputManager inputManager;
 
-    [Header("Private")]
+    /*------------------------
+         *** PRIVATE ***
+    ------------------------*/
+
     private float targetWeight = 0f;
+    private InputManager inputManager;
     private Vector3 rightHandTargetPos;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // get the input script and store reference
         inputManager = GetComponent<InputManager>();
-        SetMultiAimOffset(weaponOffset.offsetWeaponMultiAim);
-        // Set the left arm IK source target to the weapon left hand target
+        // Set the value of offset for the weapon aim rig
+        SetMultiAimOffset(weaponOffset.weaponRigOffset);
     }
 
     void Update()
@@ -35,11 +48,11 @@ public class AnimationManager : MonoBehaviour
         if (inputManager.player.Aim.inProgress)
         {
             targetWeight = 1f;
-            rightHandTargetPos = weaponOffset.offsetAimPosition;
+            rightHandTargetPos = weaponOffset.rightHandAimPosition;
         }
         else {
-            targetWeight = 0.9f;
-            rightHandTargetPos = weaponOffset.offsetHipfirePosition;
+            targetWeight = 0.7f;
+            rightHandTargetPos = weaponOffset.rightHandHipfirePosition;
         }
 
         // Smoothly blend rig weight
@@ -53,15 +66,29 @@ public class AnimationManager : MonoBehaviour
         );
     }
 
+    // Set the offset for the weapon Rig
     public void SetMultiAimOffset(Vector3 offset)
     {
-        var data = weaponMultiAimConstraint.data;
+        var data = weaponAimMultiAimConstraint.data;
         data.offset = offset;
-        weaponMultiAimConstraint.data = data;
+        weaponAimMultiAimConstraint.data = data;
     }
 
-    public void SetWeaponOffset(GameObject weaponObj)
+    // Called from PlayerInventory on awake to get the WeaponOffset script
+    public void GetWeaponOffset(GameObject weaponObj)
     {
         weaponOffset = weaponObj.GetComponent<WeaponOffset>();
+    }
+
+    // Set the transform of the weapon socket
+    public void SetWeaponSocketTransform()
+    {
+        weaponSocket.transform.SetLocalPositionAndRotation(weaponOffset.weaponSocketPosition, weaponOffset.weaponSocketRotation);
+    }
+
+    // Set the transform of the left hand
+    public void SetLeftHandTransform()
+    {
+        leftHandTarget.transform.SetPositionAndRotation(weaponOffset.leftHandAimPosition, weaponOffset.leftHandAimRotation);
     }
 }

@@ -2,15 +2,19 @@ using UnityEngine;
 
 public class PlayerInteract : MonoBehaviour
 {
-    private Camera playerCam;
-    private InputManager inputManager;
-
+    [Header("Interaction")]
     [SerializeField]
-    private float distance = 1.5f;
-
+    private float interactDistance = 1.5f;
     [SerializeField]
     private LayerMask interactableMask;
+
+    /*------------------------
+         *** PRIVATE ***
+    ------------------------*/
+
     private PlayerUI playerUI;
+    private Camera playerCam;
+    private InputManager inputManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -30,9 +34,9 @@ public class PlayerInteract : MonoBehaviour
 
         // Create a ray at the center of the camera, going outwards
         Ray ray = new(playerCam.transform.position, playerCam.transform.forward);
-        Debug.DrawRay(ray.origin, ray.direction * distance);
+        Debug.DrawRay(ray.origin, ray.direction * interactDistance);
 
-        if (Physics.Raycast(ray, out RaycastHit hitInfo, distance, interactableMask))
+        if (Physics.Raycast(ray, out RaycastHit hitInfo, interactDistance, interactableMask))
         {
             if (hitInfo.collider.GetComponent<Interactable>() != null)
             {

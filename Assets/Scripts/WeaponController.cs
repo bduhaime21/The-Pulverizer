@@ -6,35 +6,37 @@ public class WeaponController : MonoBehaviour
     [Header("Static References")]
     public Transform[] bulletSpawn;     // spawn location for the bullet
     public GameObject bulletPrefab;     // bullet object prefab
-    public Transform leftHandTrans;    // Transform for the left hand target
 
     [Header("Private References")]
     private AudioManager audioManager;   // REF to play sound effects for guns
     private WeaponOffset weaponOffset;   // REF to adjust gun positions for ADS and hipfire
 
-    [Header("Weapon Settings")]
+    [Header("Weapon")]
     public FiringMode CurrentShootingMode;      // firing mode of the gun
     public int MagazineSize;                    // gun's magazine size + 1 for the chamber
     public int AmmoReserveSize;                 // ammo size in the ammo reserve
     public float FireRate;                      // how fast the gun can fire
     public float ReloadTime = 1.5f;             // how long it takes to reload
+    public bool isRifle = false;                // For which animation to play for the hands
 
-    [Header("Burst Info")]
+    [Header("Burst Mode Only")]
     public int BulletsPerBurst = 3;     // amount for each burst
     public int BulletsPerSpread = 5;    // amount for each spread
 
-    [Header("UI")]
-    public UserInterfaceManager HUD;    // REF for UI changes
+    /*------------------------
+         *** PRIVATE ***
+    ------------------------*/
 
-    [Header("Private")]
-    private int BurstBulletsLeft;       // amount left for the burst
-    private int CurrentAmmo;            // amount ready to be fired
-    private int CurrentAmmoReserve;     // amount in the ammo reserve
+    private int BurstBulletsLeft;        // amount left for the burst
+    private int CurrentAmmo;             // amount ready to be fired
+    private int CurrentAmmoReserve;      // amount in the ammo reserve
 
-    private bool IsReloading = false;       // if player reloading
-    private bool AllowReset = true;         // if allowed to shoot again
-    private bool IsShooting;                // if currently shooting
-    private bool ReadyToFire;               // if ready to fire
+    private UserInterfaceManager HUD;    // REF for UI changes
+
+    private bool IsReloading = false;    // if player reloading
+    private bool AllowReset = true;      // if allowed to shoot again
+    private bool IsShooting;             // if currently shooting
+    private bool ReadyToFire;            // if ready to fire
 
     // firing mode for the gun
     public enum FiringMode
@@ -50,8 +52,10 @@ public class WeaponController : MonoBehaviour
     {
         // so the player can fire
         ReadyToFire = true;
+
         // set burst left to starting amount
         BurstBulletsLeft = BulletsPerBurst;
+
         // set HUD reference
         HUD = UserInterfaceManager.Instance;
 
@@ -122,7 +126,7 @@ public class WeaponController : MonoBehaviour
 
         if (CurrentShootingMode != FiringMode.Spread)
         {
-            // Spawn bullet
+            // Spawn bullet (make sure bullet spawnpoints list is not empty on the weapon)
             GameObject projectile = Instantiate(bulletPrefab, bulletSpawn[0].position, bulletSpawn[0].rotation);
             audioManager.Play("Fire");  // Play fire audio
             projectile.transform.SetParent(null);   // Unparent object

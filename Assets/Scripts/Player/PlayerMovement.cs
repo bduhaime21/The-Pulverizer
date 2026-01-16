@@ -2,27 +2,35 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
-    [Header("References")]
-    public GameManager gameManager;
+    [Header("Static References")]
     public Animator targetAnimator;
+
+    [Header("Dynamic References")]
+    public GameManager gameManager;
 
     [Header("Movement")]
     public float groundSpeed = 5f;
     public float gravityForce = 16f;
     public float jumpHeight = 1f;
-    // Private
-    private CharacterController playerController;
-    private float currentMoveX;
-    private float currentMoveY;
-    private Vector3 velocity;
 
     [Header("Environment")]
     public float killHeight = -50f;
 
     [Header("Animation")]
-    [SerializeField]private float blendSmoothSpeed = 8f;
-    
-    // Private
+    [SerializeField]
+    private float blendSmoothSpeed = 8f;
+
+    /*------------------------
+         *** PRIVATE ***
+    ------------------------*/
+
+    private CharacterController playerController;
+
+    private float currentMoveX;
+    private float currentMoveY;
+
+    private Vector3 velocity;
+
     private bool isDead;
     private bool isGrounded;
 

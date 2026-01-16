@@ -2,14 +2,18 @@ using UnityEngine;
 
 public class WeaponOffset : MonoBehaviour
 {
-    [Header("Weapon Socket Offset")]
-    public Vector3 offsetSocketPosition;
-    public Vector3 offsetSocketRotation;
+    [Header("Weapon Socket")]
+    public Vector3 weaponSocketPosition;
+    public Quaternion weaponSocketRotation;
 
-    [Header("Right Hand Target Offset")]
-    public Vector3 offsetAimPosition;
-    public Vector3 offsetHipfirePosition;
+    [Header("Right Hand Target")]
+    public Vector3 rightHandAimPosition;
+    public Vector3 rightHandHipfirePosition;
 
-    [Header("Weapon Rig Multi Aim Offset")]
-    public Vector3 offsetWeaponMultiAim;
+    [Header("Left Hand Target")]
+    public Vector3 leftHandAimPosition;
+    public Quaternion leftHandAimRotation;
+
+    [Header("Weapon Aim")]
+    public Vector3 weaponRigOffset;
 }

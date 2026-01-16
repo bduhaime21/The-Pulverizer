@@ -468,7 +468,6 @@ GameObject:
   - component: {fileID: 3285865332904371264}
   - component: {fileID: 414706556936889408}
   - component: {fileID: 2966579407191250136}
-  - component: {fileID: 1534841816979488598}
   m_Layer: 14
   m_Name: Bennelli
   m_TagString: Weapon
@@ -510,24 +509,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a980f2f25e79fc14486811f277b005ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BulletSpawns:
-  - {fileID: 5444577823814313955}
-  - {fileID: 2413083984135847584}
-  - {fileID: 2659225299129042054}
-  - {fileID: 6534520482666451933}
-  - {fileID: 1362728688582405460}
-  - {fileID: 1339265536441354490}
-  BulletPrefab: {fileID: 7562266323820532339, guid: d3b25824330473a42bf7c2663487f19d, type: 3}
-  AudioManager: {fileID: 2966579407191250136}
-  Offset: {fileID: 414706556936889408}
+  bulletSpawn: []
+  bulletPrefab: {fileID: 0}
   CurrentShootingMode: 3
   MagazineSize: 8
   AmmoReserveSize: 40
   FireRate: 0.6
   ReloadTime: 1.5
+  isRifle: 0
   BulletsPerBurst: 3
   BulletsPerSpread: 5
-  HUD: {fileID: 0}
 --- !u!114 &414706556936889408
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -540,11 +531,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd27fa37173cbca40834084278199891, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  offsetSocketPosition: {x: 0, y: 0, z: 0}
-  offsetSocketRotation: {x: 0, y: 0, z: 0}
-  offsetAimPosition: {x: 0, y: 0, z: 0}
-  offsetHipfirePosition: {x: 0, y: 0, z: 0}
-  offsetWeaponMultiAim: {x: 0, y: 0, z: 0}
+  weaponSocketPosition: {x: 0, y: 0, z: 0}
+  weaponSocketRotation: {x: 0, y: 0, z: 0, w: 0}
+  rightHandAimPosition: {x: 0, y: 0, z: 0}
+  rightHandHipfirePosition: {x: 0, y: 0, z: 0}
+  leftHandAimPosition: {x: 0, y: 0, z: 0}
+  leftHandAimRotation: {x: 0, y: 0, z: 0, w: 0}
+  weaponRigOffset: {x: 0, y: 0, z: 0}
 --- !u!114 &2966579407191250136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -600,23 +593,6 @@ MonoBehaviour:
     pitch: 3
     loop: 0
     source: {fileID: 0}
---- !u!114 &1534841816979488598
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7682426179919888097}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dd27fa37173cbca40834084278199891, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  offsetSocketPosition: {x: 0, y: 0, z: 0}
-  offsetSocketRotation: {x: 0, y: 0, z: 0}
-  offsetAimPosition: {x: 0, y: 0, z: 0}
-  offsetHipfirePosition: {x: 0, y: 0, z: 0}
-  offsetWeaponMultiAim: {x: 0, y: 0, z: 0}
 --- !u!1 &7840686965396461494
 GameObject:
   m_ObjectHideFlags: 0

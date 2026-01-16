@@ -241,7 +241,6 @@ Transform:
   m_Children:
   - {fileID: 4973771958597188651}
   - {fileID: 5444577823814313955}
-  - {fileID: 2409469942008587479}
   m_Father: {fileID: 3508143530561572696}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3137137354506258051
@@ -333,59 +332,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &4423010826551711627
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4587579946069820716}
-  - component: {fileID: 443558525060822027}
-  m_Layer: 14
-  m_Name: LeftHand Default
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &4587579946069820716
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4423010826551711627}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.58603346, y: -0.39568272, z: -0.5860335, w: 0.39568272}
-  m_LocalPosition: {x: 0.0245, y: -0.0672, z: 0.1271}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2409469942008587479}
-  m_LocalEulerAnglesHint: {x: -111.946, y: -90, z: 0}
---- !u!114 &443558525060822027
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4423010826551711627}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b2d8418b0b9634b1892b0268dd9c2743, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Animation.Rigging::UnityEngine.Animations.Rigging.BoneRenderer
-  boneShape: 0
-  drawBones: 1
-  drawTripods: 0
-  boneSize: 3.01
-  tripodSize: 1
-  boneColor: {r: 0, g: 1, b: 0.18460178, a: 0.5}
-  m_Transforms:
-  - {fileID: 4587579946069820716}
-  - {fileID: 0}
 --- !u!1 &4916094074177627981
 GameObject:
   m_ObjectHideFlags: 0
@@ -540,7 +486,7 @@ Transform:
   m_GameObject: {fileID: 7682426179919888097}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.1915, y: -0.0185, z: 0.0834}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.5, y: 1.4999998, z: 1.5000001}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -559,19 +505,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a980f2f25e79fc14486811f277b005ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BulletSpawns:
+  bulletSpawn:
   - {fileID: 5444577823814313955}
-  BulletPrefab: {fileID: 7562266323820532339, guid: 0dd1591a1f5a3ff48a2b0be3209204f1, type: 3}
-  AudioManager: {fileID: 2966579407191250136}
-  Offset: {fileID: -7010406509161215755}
+  bulletPrefab: {fileID: 7562266323820532339, guid: 0dd1591a1f5a3ff48a2b0be3209204f1, type: 3}
   CurrentShootingMode: 0
   MagazineSize: 8
   AmmoReserveSize: 60
   FireRate: 0.1
   ReloadTime: 1.5
+  isRifle: 0
   BulletsPerBurst: 3
   BulletsPerSpread: 5
-  HUD: {fileID: 0}
 --- !u!114 &-7010406509161215755
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -584,11 +528,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd27fa37173cbca40834084278199891, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  offsetSocketPosition: {x: 0.1915, y: -0.0185, z: 0.0834}
-  offsetSocketRotation: {x: 0, y: -90, z: -90}
-  offsetAimPosition: {x: 0.02, y: -0.15000002, z: 0.2}
-  offsetHipfirePosition: {x: 0.1, y: -0.24, z: 0.11999998}
-  offsetWeaponMultiAim: {x: 0, y: 2.25, z: 0.3}
+  weaponSocketPosition: {x: 0.16, y: -0.037, z: 0.102}
+  weaponSocketRotation: {x: 0, y: 270, z: 270}
+  rightHandAimPosition: {x: 0.038, y: -0.16, z: 0.20999996}
+  rightHandHipfirePosition: {x: 0.17999996, y: -0.40000004, z: 0.21999995}
+  leftHandAimPosition: {x: -2.97, y: 1.9699999, z: -3.61}
+  leftHandAimRotation: {x: 0.6870413, y: -0.18375383, z: -0.67902535}
+  weaponRigOffset: {x: 0, y: 3.6, z: 0.8}
 --- !u!114 &2966579407191250136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -822,38 +768,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &8487669987465536312
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2409469942008587479}
-  m_Layer: 14
-  m_Name: Hand Targets
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2409469942008587479
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8487669987465536312}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 4587579946069820716}
-  m_Father: {fileID: 7109309398561965563}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8816403190347177195
 GameObject:
   m_ObjectHideFlags: 0

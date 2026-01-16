@@ -524,7 +524,6 @@ GameObject:
   - component: {fileID: 3285865332904371264}
   - component: {fileID: 2495841449841781463}
   - component: {fileID: 2966579407191250136}
-  - component: {fileID: 6409314087243937142}
   m_Layer: 14
   m_Name: M107
   m_TagString: Weapon
@@ -561,19 +560,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a980f2f25e79fc14486811f277b005ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BulletSpawns:
-  - {fileID: 5444577823814313955}
-  BulletPrefab: {fileID: 7562266323820532339, guid: 0dd1591a1f5a3ff48a2b0be3209204f1, type: 3}
-  AudioManager: {fileID: 2966579407191250136}
-  Offset: {fileID: 2495841449841781463}
+  bulletSpawn: []
+  bulletPrefab: {fileID: 0}
   CurrentShootingMode: 0
   MagazineSize: 6
   AmmoReserveSize: 30
   FireRate: 1.2
   ReloadTime: 1.5
+  isRifle: 0
   BulletsPerBurst: 3
   BulletsPerSpread: 5
-  HUD: {fileID: 0}
 --- !u!114 &2495841449841781463
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -586,11 +582,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd27fa37173cbca40834084278199891, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  offsetSocketPosition: {x: 0, y: 0, z: 0}
-  offsetSocketRotation: {x: 0, y: 0, z: 0}
-  offsetAimPosition: {x: 0, y: 0, z: 0}
-  offsetHipfirePosition: {x: 0, y: 0, z: 0}
-  offsetWeaponMultiAim: {x: 0, y: 0, z: 0}
+  weaponSocketPosition: {x: 0, y: 0, z: 0}
+  weaponSocketRotation: {x: 0, y: 0, z: 0, w: 0}
+  rightHandAimPosition: {x: 0, y: 0, z: 0}
+  rightHandHipfirePosition: {x: 0, y: 0, z: 0}
+  leftHandAimPosition: {x: 0, y: 0, z: 0}
+  leftHandAimRotation: {x: 0, y: 0, z: 0, w: 0}
+  weaponRigOffset: {x: 0, y: 0, z: 0}
 --- !u!114 &2966579407191250136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -646,20 +644,3 @@ MonoBehaviour:
     pitch: 3
     loop: 0
     source: {fileID: 0}
---- !u!114 &6409314087243937142
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7682426179919888097}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dd27fa37173cbca40834084278199891, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  offsetSocketPosition: {x: 0, y: 0, z: 0}
-  offsetSocketRotation: {x: 0, y: 0, z: 0}
-  offsetAimPosition: {x: 0, y: 0, z: 0}
-  offsetHipfirePosition: {x: 0, y: 0, z: 0}
-  offsetWeaponMultiAim: {x: 0, y: 0, z: 0}
