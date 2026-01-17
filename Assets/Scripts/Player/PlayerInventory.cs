@@ -16,14 +16,16 @@ public class PlayerInventory : MonoBehaviour
 
     private bool hasPrimaryGun = false;
     private bool hasSecondaryGun = false;
+    private WeaponController currentWeaponController;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
-        
-
         // Set the current weapon
         SetCurrentWeapon();
+        
+        // Call the function and use the input from the WeaponController script value
+        animManager.SetAnimIsRifle(currentWeapon.GetComponent<WeaponController>().isRifle);
     }
 
     // Set the current weapon
@@ -41,7 +43,7 @@ public class PlayerInventory : MonoBehaviour
             animManager.SetWeaponSocketTransform();
 
             // Set the left hand transform
-            //animManager.SetLeftHandTransform();
+            animManager.SetLeftHandTransform();
         }
     }
 

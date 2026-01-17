@@ -32,13 +32,14 @@ public class AnimationManager : MonoBehaviour
 
     private float targetWeight = 0f;
     private InputManager inputManager;
-    private Vector3 rightHandTargetPos;
+    private Vector3 righthandTargetPos;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         // get the input script and store reference
         inputManager = GetComponent<InputManager>();
+
         // Set the value of offset for the weapon aim rig
         SetMultiAimOffset(weaponOffset.weaponRigOffset);
     }
@@ -48,21 +49,22 @@ public class AnimationManager : MonoBehaviour
         if (inputManager.player.Aim.inProgress)
         {
             targetWeight = 1f;
-            rightHandTargetPos = weaponOffset.rightHandAimPosition;
+            // Set righthand transform to aiming position and rotation
+            righthandTargetPos = weaponOffset.righthandAimingPos;
         }
-        else {
+        else {}
             targetWeight = 0.7f;
-            rightHandTargetPos = weaponOffset.rightHandHipfirePosition;
-        }
+            // Set righthand transform to hipfire position and rotation
+            righthandTargetPos = weaponOffset.righthandHipfirePos;
 
-        // Smoothly blend rig weight
-        rightArmIK.weight = Mathf.Lerp(rightArmIK.weight, targetWeight, Time.deltaTime * aimWeightSpeed);
+            // Smoothly blend rig weight
+            rightArmIK.weight = Mathf.Lerp(rightArmIK.weight, targetWeight, Time.deltaTime * aimWeightSpeed);
 
-        // Smoothly set the right hand target position to the correct weapon offset position
-        rightHandTarget.transform.localPosition = Vector3.MoveTowards(
-            rightHandTarget.transform.localPosition,
-            rightHandTargetPos,
-            aimInterpSpeed * Time.deltaTime
+            // Smoothly set the right hand target position to the correct weapon offset position
+            rightHandTarget.transform.localPosition = Vector3.MoveTowards(
+                rightHandTarget.transform.localPosition,
+                righthandTargetPos,
+                aimInterpSpeed * Time.deltaTime
         );
     }
 
@@ -83,12 +85,21 @@ public class AnimationManager : MonoBehaviour
     // Set the transform of the weapon socket
     public void SetWeaponSocketTransform()
     {
-        weaponSocket.transform.SetLocalPositionAndRotation(weaponOffset.weaponSocketPosition, weaponOffset.weaponSocketRotation);
+        weaponSocket.transform.localPosition = weaponOffset.weaponSocketPos;
+        weaponSocket.transform.localRotation = Quaternion.Euler(weaponOffset.weaponSocketRot);
+
     }
 
     // Set the transform of the left hand
     public void SetLeftHandTransform()
     {
-        leftHandTarget.transform.SetPositionAndRotation(weaponOffset.leftHandAimPosition, weaponOffset.leftHandAimRotation);
+        leftHandTarget.transform.localPosition = weaponOffset.lefthandPos;
+        leftHandTarget.transform.localRotation = Quaternion.Euler(weaponOffset.lefthandRot);
+    }
+
+    // Set the bool value in the animation parameters
+    public void SetAnimIsRifle(bool input)
+    {
+        animator.SetBool("IsRifle", input);
     }
 }

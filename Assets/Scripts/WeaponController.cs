@@ -7,6 +7,9 @@ public class WeaponController : MonoBehaviour
     public Transform[] bulletSpawn;     // spawn location for the bullet
     public GameObject bulletPrefab;     // bullet object prefab
 
+    [Header("Dynamic References")]
+    public Camera playerCamera;         // For bullet direction
+
     [Header("Private References")]
     private AudioManager audioManager;   // REF to play sound effects for guns
     private WeaponOffset weaponOffset;   // REF to adjust gun positions for ADS and hipfire
@@ -17,6 +20,7 @@ public class WeaponController : MonoBehaviour
     public int AmmoReserveSize;                 // ammo size in the ammo reserve
     public float FireRate;                      // how fast the gun can fire
     public float ReloadTime = 1.5f;             // how long it takes to reload
+    public float bulletSpeed = 5f;              // How fast the bullet travels
     public bool isRifle = false;                // For which animation to play for the hands
 
     [Header("Burst Mode Only")]

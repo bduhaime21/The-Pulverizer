@@ -658,7 +658,7 @@ MonoBehaviour:
   AmmoReserveSize: 380
   FireRate: 0.14
   ReloadTime: 1.5
-  isRifle: 0
+  isRifle: 1
   BulletsPerBurst: 3
   BulletsPerSpread: 5
 --- !u!114 &414706556936889408
@@ -673,12 +673,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd27fa37173cbca40834084278199891, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  weaponSocketPosition: {x: 0.35000017, y: -0.03699995, z: 0.10200001}
-  weaponSocketRotation: {x: -0.49999997, y: 0.49999997, z: 0.49999997, w: -0.49999997}
-  rightHandAimPosition: {x: 0.037, y: -0.267, z: 0.046}
-  rightHandHipfirePosition: {x: 0.13, y: -0.372, z: 0.14000003}
-  leftHandAimPosition: {x: 0.185, y: -0.094, z: 0.089}
-  leftHandAimRotation: {x: 0, y: 0, z: 0, w: 0}
+  weaponSocketPos: {x: 0.35000017, y: -0.03699995, z: 0.10200001}
+  weaponSocketRot: {x: 0, y: -90, z: 270}
+  righthandHipfirePos: {x: 0.179, y: -0.384, z: -0.097}
+  righthandAimingPos: {x: 0.25, y: -0.401, z: -0.065}
+  lefthandPos: {x: -2.965411, y: 1.9788076, z: -3.5266175}
+  lefthandRot: {x: 360, y: 0.05, z: 0.9}
   weaponRigOffset: {x: 0, y: 5.7, z: 0.8}
 --- !u!114 &2966579407191250136
 MonoBehaviour:

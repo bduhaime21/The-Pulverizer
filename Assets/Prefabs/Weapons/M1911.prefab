@@ -203,7 +203,7 @@ Transform:
   m_GameObject: {fileID: 1119384151155968987}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: 0, y: 0.025000002, z: -0.16260001}
+  m_LocalPosition: {x: 0, y: 0.025000002, z: -0.12260002}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -528,12 +528,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd27fa37173cbca40834084278199891, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  weaponSocketPosition: {x: 0.16, y: -0.037, z: 0.102}
-  weaponSocketRotation: {x: 0, y: 270, z: 270}
-  rightHandAimPosition: {x: 0.038, y: -0.16, z: 0.20999996}
-  rightHandHipfirePosition: {x: 0.17999996, y: -0.40000004, z: 0.21999995}
-  leftHandAimPosition: {x: -2.97, y: 1.9699999, z: -3.61}
-  leftHandAimRotation: {x: 0.6870413, y: -0.18375383, z: -0.67902535}
+  weaponSocketPos: {x: 0.16, y: -0.037, z: 0.102}
+  weaponSocketRot: {x: 0, y: -90, z: 270}
+  righthandHipfirePos: {x: 0.17999996, y: -0.40000004, z: 0.21999995}
+  righthandAimingPos: {x: 0.038, y: -0.16, z: 0.20999996}
+  lefthandPos: {x: -0.01, y: -0.1, z: 0.01}
+  lefthandRot: {x: 0, y: 0, z: 180}
   weaponRigOffset: {x: 0, y: 3.6, z: 0.8}
 --- !u!114 &2966579407191250136
 MonoBehaviour:
