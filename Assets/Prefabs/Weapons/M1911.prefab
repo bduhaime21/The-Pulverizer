@@ -508,11 +508,13 @@ MonoBehaviour:
   bulletSpawn:
   - {fileID: 5444577823814313955}
   bulletPrefab: {fileID: 7562266323820532339, guid: 0dd1591a1f5a3ff48a2b0be3209204f1, type: 3}
+  playerCamera: {fileID: 0}
   CurrentShootingMode: 0
   MagazineSize: 8
   AmmoReserveSize: 60
   FireRate: 0.1
   ReloadTime: 1.5
+  bulletSpeed: 5
   isRifle: 0
   BulletsPerBurst: 3
   BulletsPerSpread: 5
@@ -530,8 +532,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponSocketPos: {x: 0.16, y: -0.037, z: 0.102}
   weaponSocketRot: {x: 0, y: -90, z: 270}
-  righthandHipfirePos: {x: 0.17999996, y: -0.40000004, z: 0.21999995}
-  righthandAimingPos: {x: 0.038, y: -0.16, z: 0.20999996}
+  righthandHipfirePos: {x: 0.218, y: -0.297, z: 0.101}
+  righthandAimingPos: {x: 0.037, y: -0.157, z: 0.078}
   lefthandPos: {x: -0.01, y: -0.1, z: 0.01}
   lefthandRot: {x: 0, y: 0, z: 180}
   weaponRigOffset: {x: 0, y: 3.6, z: 0.8}
@@ -607,7 +609,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &8954117339003539716
 Transform:
   m_ObjectHideFlags: 0

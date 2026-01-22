@@ -30,7 +30,7 @@ public class AnimationManager : MonoBehaviour
          *** PRIVATE ***
     ------------------------*/
 
-    private float targetWeight = 0f;
+    private float targetWeight;
     private InputManager inputManager;
     private Vector3 righthandTargetPos;
 
@@ -42,30 +42,33 @@ public class AnimationManager : MonoBehaviour
 
         // Set the value of offset for the weapon aim rig
         SetMultiAimOffset(weaponOffset.weaponRigOffset);
+
+        // Set righthand position
+        righthandTargetPos = weaponOffset.righthandHipfirePos;
     }
 
     void Update()
     {
+        // Smoothly set the right hand target position to the correct weapon offset position
+        rightHandTarget.transform.localPosition = Vector3.MoveTowards(rightHandTarget.transform.localPosition, righthandTargetPos, aimInterpSpeed * Time.deltaTime);
+
         if (inputManager.player.Aim.inProgress)
         {
-            targetWeight = 1f;
+            targetWeight = 1.0f;
             // Set righthand transform to aiming position and rotation
             righthandTargetPos = weaponOffset.righthandAimingPos;
+
+            // Smoothly blend rig weight
+            rightArmIK.weight = Mathf.Lerp(rightArmIK.weight, targetWeight, Time.deltaTime * aimWeightSpeed);
         }
-        else {}
+        else {
             targetWeight = 0.7f;
             // Set righthand transform to hipfire position and rotation
             righthandTargetPos = weaponOffset.righthandHipfirePos;
 
             // Smoothly blend rig weight
             rightArmIK.weight = Mathf.Lerp(rightArmIK.weight, targetWeight, Time.deltaTime * aimWeightSpeed);
-
-            // Smoothly set the right hand target position to the correct weapon offset position
-            rightHandTarget.transform.localPosition = Vector3.MoveTowards(
-                rightHandTarget.transform.localPosition,
-                righthandTargetPos,
-                aimInterpSpeed * Time.deltaTime
-        );
+        }
     }
 
     // Set the offset for the weapon Rig
