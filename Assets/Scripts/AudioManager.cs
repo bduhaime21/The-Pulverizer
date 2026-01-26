@@ -10,23 +10,14 @@ public class AudioManager : MonoBehaviour
 
     void Awake()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-        }
-        else
-        {
-            Destroy(gameObject);
-            return;
-        }
-
         foreach (SoundEffect s in SoundEffects)
         {
             s.source = gameObject.AddComponent<AudioSource>();
+
             s.source.clip = s.clip;
-            s.source.volume = s.volume;
-            s.source.pitch = s.pitch;
-            s.source.loop = false; // all SFX are one-shot
+            s.source.volume = 1;
+            s.source.pitch = 1;
+            s.source.loop = false;
             s.source.spatialBlend = 0f;
         }
     }
@@ -43,7 +34,7 @@ public class AudioManager : MonoBehaviour
 
         if (s.clip == null)
         {
-            Debug.LogError("No clip assigned for sound: " + name);
+            Debug.LogWarning("No clip assigned for sound: " + name);
             return;
         }
 

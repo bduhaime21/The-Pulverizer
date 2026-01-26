@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1339265536441354490}
+  - component: {fileID: 7802905848434476460}
   m_Layer: 14
   m_Name: Bullet Spawnpoint (6)
   m_TagString: Untagged
@@ -24,13 +25,27 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 38164094893821623}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: -0.6}
+  m_LocalRotation: {x: 0, y: 0.99991435, z: -0.013089582, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -0.49}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3508143530561572696}
-  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+  m_LocalEulerAnglesHint: {x: 1.5, y: 180, z: 0}
+--- !u!114 &7802905848434476460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 38164094893821623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 359ffda842c170145b2a2f93af72b3b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DrawDebugLine
+  lineStartTransform: {fileID: 1339265536441354490}
+  LineDistance: {x: 0, y: 0, z: 0}
 --- !u!1 &668641086877788418
 GameObject:
   m_ObjectHideFlags: 0
@@ -40,6 +55,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6534520482666451933}
+  - component: {fileID: 6913775903253741180}
   m_Layer: 14
   m_Name: Bullet Spawnpoint (4)
   m_TagString: Untagged
@@ -55,13 +71,27 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 668641086877788418}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.99939084, z: -0, w: -0.034899402}
-  m_LocalPosition: {x: 0, y: 0, z: -0.6}
+  m_LocalRotation: {x: 0, y: 0.99984777, z: -0, w: -0.017452264}
+  m_LocalPosition: {x: 0, y: 0, z: -0.49}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3508143530561572696}
-  m_LocalEulerAnglesHint: {x: 0, y: 184, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 182, z: 0}
+--- !u!114 &6913775903253741180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 668641086877788418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 359ffda842c170145b2a2f93af72b3b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DrawDebugLine
+  lineStartTransform: {fileID: 6534520482666451933}
+  LineDistance: {x: 0, y: 0, z: 0}
 --- !u!1 &919299208875982044
 GameObject:
   m_ObjectHideFlags: 0
@@ -338,6 +368,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5444577823814313955}
+  - component: {fileID: 1549538293076046758}
   m_Layer: 14
   m_Name: Bullet Spawnpoint
   m_TagString: Untagged
@@ -353,13 +384,27 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1119384151155968987}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.99995404, z: 0.009595471, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: -0.6}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -0.49}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3508143530561572696}
-  m_LocalEulerAnglesHint: {x: -1.1, y: 180, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+--- !u!114 &1549538293076046758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1119384151155968987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 359ffda842c170145b2a2f93af72b3b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DrawDebugLine
+  lineStartTransform: {fileID: 5444577823814313955}
+  LineDistance: {x: 0, y: 0, z: 0}
 --- !u!1 &2460927472143857328
 GameObject:
   m_ObjectHideFlags: 0
@@ -369,6 +414,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1362728688582405460}
+  - component: {fileID: 1575091652008418588}
   m_Layer: 14
   m_Name: Bullet Spawnpoint (5)
   m_TagString: Untagged
@@ -384,13 +430,27 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2460927472143857328}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.99939084, z: 0, w: -0.034899402}
-  m_LocalPosition: {x: 0, y: 0, z: -0.6}
+  m_LocalRotation: {x: -0, y: -0.99984777, z: 0, w: -0.017452264}
+  m_LocalPosition: {x: 0, y: 0, z: -0.49}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3508143530561572696}
-  m_LocalEulerAnglesHint: {x: 0, y: -184, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -182, z: 0}
+--- !u!114 &1575091652008418588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2460927472143857328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 359ffda842c170145b2a2f93af72b3b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DrawDebugLine
+  lineStartTransform: {fileID: 1362728688582405460}
+  LineDistance: {x: 0, y: 0, z: 0}
 --- !u!1 &3434449791061700981
 GameObject:
   m_ObjectHideFlags: 0
@@ -400,6 +460,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2413083984135847584}
+  - component: {fileID: 935894121721602071}
   m_Layer: 14
   m_Name: Bullet Spawnpoint (2)
   m_TagString: Untagged
@@ -415,13 +476,27 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3434449791061700981}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.00015703806, y: 0.9998235, z: -0.016038023, w: 0.009789881}
-  m_LocalPosition: {x: -5.0764555e-14, y: -4.5410598e-10, z: -0.60020006}
+  m_LocalRotation: {x: 0, y: 0.99991435, z: 0.013089582, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -0.49}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3508143530561572696}
-  m_LocalEulerAnglesHint: {x: 1.838, y: 178.878, z: 0}
+  m_LocalEulerAnglesHint: {x: -1.5, y: 180, z: 0}
+--- !u!114 &935894121721602071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3434449791061700981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 359ffda842c170145b2a2f93af72b3b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DrawDebugLine
+  lineStartTransform: {fileID: 2413083984135847584}
+  LineDistance: {x: 0, y: 0, z: 0}
 --- !u!1 &4916094074177627981
 GameObject:
   m_ObjectHideFlags: 0
@@ -485,13 +560,12 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4973771958597188651}
   - {fileID: 5444577823814313955}
   - {fileID: 2413083984135847584}
-  - {fileID: 2659225299129042054}
   - {fileID: 6534520482666451933}
   - {fileID: 1362728688582405460}
   - {fileID: 1339265536441354490}
@@ -509,14 +583,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a980f2f25e79fc14486811f277b005ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bulletSpawn: []
-  bulletPrefab: {fileID: 0}
+  bulletSpawn:
+  - {fileID: 5444577823814313955}
+  - {fileID: 2413083984135847584}
+  - {fileID: 6534520482666451933}
+  - {fileID: 1362728688582405460}
+  - {fileID: 1339265536441354490}
+  bulletPrefab: {fileID: 7562266323820532339, guid: d3b25824330473a42bf7c2663487f19d, type: 3}
+  playerCamera: {fileID: 0}
   CurrentShootingMode: 3
   MagazineSize: 8
   AmmoReserveSize: 40
   FireRate: 0.6
   ReloadTime: 1.5
-  isRifle: 0
+  bulletSpeed: 5
+  isRifle: 1
+  isSingleReload: 1
   BulletsPerBurst: 3
   BulletsPerSpread: 5
 --- !u!114 &414706556936889408
@@ -531,12 +613,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd27fa37173cbca40834084278199891, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  weaponSocketPosition: {x: 0, y: 0, z: 0}
-  weaponSocketRotation: {x: 0, y: 0, z: 0, w: 0}
-  rightHandAimPosition: {x: 0, y: 0, z: 0}
-  rightHandHipfirePosition: {x: 0, y: 0, z: 0}
-  leftHandAimPosition: {x: 0, y: 0, z: 0}
-  leftHandAimRotation: {x: 0, y: 0, z: 0, w: 0}
+  weaponSocketPos: {x: 0.37, y: -0.037, z: 0.102}
+  weaponSocketRot: {x: 0, y: 270, z: 270}
+  righthandHipfirePos: {x: 0.101, y: -0.207, z: -0.14}
+  righthandAimingPos: {x: 0.0368, y: -0.14, z: -0.097}
+  lefthandPos: {x: 0.3336, y: -0.1069, z: -0.017}
+  lefthandRot: {x: 44.631, y: 79.26599, z: 273.96997}
   weaponRigOffset: {x: 0, y: 0, z: 0}
 --- !u!114 &2966579407191250136
 MonoBehaviour:
@@ -558,7 +640,7 @@ MonoBehaviour:
     loop: 0
     source: {fileID: 0}
   - name: Mag unload
-    clip: {fileID: 8300000, guid: 1e409b9571dd426498b1c18b46405582, type: 3}
+    clip: {fileID: 0}
     volume: 1
     pitch: 1
     loop: 0
@@ -581,46 +663,3 @@ MonoBehaviour:
     pitch: 1
     loop: 0
     source: {fileID: 0}
-  - name: Headshot
-    clip: {fileID: 8300000, guid: e1bd9a269d2ad514792fc75633be1bdd, type: 3}
-    volume: 1.2
-    pitch: 0.8
-    loop: 0
-    source: {fileID: 0}
-  - name: Hit
-    clip: {fileID: 8300000, guid: e6a737e61cbfa6b4e8619cd2f8faf73a, type: 3}
-    volume: 1.5
-    pitch: 3
-    loop: 0
-    source: {fileID: 0}
---- !u!1 &7840686965396461494
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2659225299129042054}
-  m_Layer: 14
-  m_Name: Bullet Spawnpoint (3)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2659225299129042054
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7840686965396461494}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.00013996277, y: 0.99983335, z: -0.016038276, w: -0.008725341}
-  m_LocalPosition: {x: 0, y: 0, z: -0.6}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 3508143530561572696}
-  m_LocalEulerAnglesHint: {x: 1.838, y: 181, z: 0}

@@ -22,6 +22,7 @@ public class WeaponController : MonoBehaviour
     public float ReloadTime = 1.5f;             // how long it takes to reload
     public float bulletSpeed = 5f;              // How fast the bullet travels
     public bool isRifle = false;                // For which animation to play for the hands
+    public bool isSingleReload = false;         // For if the reload is a single shell at a time
 
     [Header("Burst Mode Only")]
     public int BulletsPerBurst = 3;     // amount for each burst
@@ -30,7 +31,6 @@ public class WeaponController : MonoBehaviour
     /*------------------------
          *** PRIVATE ***
     ------------------------*/
-
     private int BurstBulletsLeft;        // amount left for the burst
     private int CurrentAmmo;             // amount ready to be fired
     private int CurrentAmmoReserve;      // amount in the ammo reserve
@@ -71,7 +71,7 @@ public class WeaponController : MonoBehaviour
     void Start()
     {
         // fill current ammo to starting magazine size + 1 for the chamber
-        CurrentAmmo = MagazineSize + 1;
+        CurrentAmmo = MagazineSize;
         CurrentAmmoReserve = AmmoReserveSize;
 
         // Set current ammo text
@@ -169,7 +169,7 @@ public class WeaponController : MonoBehaviour
         UpdateCurrentAmmoUI(CurrentAmmo);
     }
 
-    // Reloading for long the reload time is set for
+    // Play on reload for duration(float)
     IEnumerator Reload(float reloadTime)
     {
         IsReloading = true;
@@ -191,7 +191,20 @@ public class WeaponController : MonoBehaviour
 
         yield return new WaitForSeconds(reloadTime);
 
-        audioManager.Play("Mag insert");
+        if (isSingleReload)
+        {
+            for (int i = 0; i < MagazineSize; i++)
+            {
+                audioManager.Play("Mag insert");
+                UpdateCurrentAmmoUI(i);
+                yield return new WaitForSeconds(0.5f);
+            }
+        }
+        else
+        {
+            audioManager.Play("Mag insert");
+        }
+
         UpdateCurrentAmmoUI(CurrentAmmo);
 
         yield return new WaitForSeconds(0.5f);

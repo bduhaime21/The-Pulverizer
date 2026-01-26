@@ -1,21 +1,26 @@
 using UnityEngine;
 using UnityEngine.AI;
+using static UnityEngine.Rendering.DebugUI;
 
 public class EnemyController : MonoBehaviour
 {
-    [Header("References")]
+    [Header("Static References")]
+    public AudioManager audioManager;
+    public Animator targetAnimator;
     public WaveManager waveManager;
     public EnemyPool enemyPool;
-    public AudioManager audioManager;
 
     [Header("General")]
     public int health = 100;
     public int score;
-    [Tooltip("Private")]
+    public NavMeshAgent Agent { get => selfAgent; }
+
+    /*------------------------
+         *** PRIVATE ***
+    ------------------------*/
     private GameObject player;
     private StateMachine stateMachine;
     private NavMeshAgent selfAgent;
-    public NavMeshAgent Agent { get => selfAgent; }
 
     [SerializeField]
     private string currentState;
@@ -23,15 +28,15 @@ public class EnemyController : MonoBehaviour
     // Bool values
     public bool chaseTarget = true;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // Called before the first execution
     void Start()
     {
         stateMachine = GetComponent<StateMachine>();
         selfAgent = GetComponent<NavMeshAgent>();
         stateMachine.Inititalize();
 
-        audioManager = FindAnyObjectByType<AudioManager>();
         player = GameObject.FindGameObjectWithTag("Player");
+
         score = 0;
     }
 
@@ -49,21 +54,26 @@ public class EnemyController : MonoBehaviour
         }
     }
 
-    public void TakeDamage(int damage, bool headShot)
+    // Apply damage to object based on the part: Damage(int), crit?(Bool)
+    public void TakeDamage(int damage, bool critImpact)
     {
         health -= damage;
 
-        if (headShot)
+        if (critImpact)
         {
-            AudioManager.Instance.Play("Headshot"); // guaranteed to go through the singleton
+            // Play audio
+            PlayAudio("Crit Impact"); // guaranteed to go through the singleton
+            
+            // Apply score
             score =+ 50;
-            waveManager.UpdateScore(score);
+            // Update score
+            UpdateScore(score);
         }
         else
         {
-            AudioManager.Instance.Play("Hit"); // guaranteed to go through the singleton
+            PlayAudio("Normal Impact"); // guaranteed to go through the singleton
             score = +20;
-            waveManager.UpdateScore(score);
+            UpdateScore(score);
         }
 
         // Only call Die() once, after audio triggers
@@ -73,17 +83,48 @@ public class EnemyController : MonoBehaviour
         }
     }
 
-
     public void Die()
     {
         score = 0;
-        EnemyPool.Instance.ReturnEnemy(gameObject);
-        waveManager.KilledEnemy();
+
+        if (enemyPool != null)
+        {
+            EnemyPool.Instance.ReturnEnemy(gameObject);
+        }
+
+        if (waveManager != null)
+        {
+            waveManager.KilledEnemy();
+        }
+
+        StopAgent();
+        targetAnimator.SetTrigger("Die");
     }
 
     void OnDisable()
     {
         // Reset state for next reuse
         health = 100;
+    }
+
+    public void PlayAudio(string soundName)
+    {
+        if (audioManager != null)
+        {
+            audioManager.Play(soundName); // guaranteed to go through the singleton
+        }
+    }
+
+    public void UpdateScore(int value)
+    {
+        if (waveManager != null)
+        {
+            waveManager.UpdateScore(value);
+        }
+    }
+
+    public void StopAgent()
+    {
+        selfAgent.SetDestination(this.transform.position);
     }
 }

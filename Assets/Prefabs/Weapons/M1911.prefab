@@ -536,7 +536,7 @@ MonoBehaviour:
   righthandAimingPos: {x: 0.037, y: -0.157, z: 0.078}
   lefthandPos: {x: -0.01, y: -0.1, z: 0.01}
   lefthandRot: {x: 0, y: 0, z: 180}
-  weaponRigOffset: {x: 0, y: 3.6, z: 0.8}
+  weaponRigOffset: {x: 0, y: 0, z: 0}
 --- !u!114 &2966579407191250136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -580,18 +580,6 @@ MonoBehaviour:
     pitch: 1
     loop: 0
     source: {fileID: 0}
-  - name: Headshot
-    clip: {fileID: 8300000, guid: e1bd9a269d2ad514792fc75633be1bdd, type: 3}
-    volume: 1.2
-    pitch: 0.8
-    loop: 0
-    source: {fileID: 0}
-  - name: Hit
-    clip: {fileID: 8300000, guid: e6a737e61cbfa6b4e8619cd2f8faf73a, type: 3}
-    volume: 2
-    pitch: 3
-    loop: 0
-    source: {fileID: 0}
 --- !u!1 &8159202614085986736
 GameObject:
   m_ObjectHideFlags: 0
@@ -609,7 +597,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8954117339003539716
 Transform:
   m_ObjectHideFlags: 0

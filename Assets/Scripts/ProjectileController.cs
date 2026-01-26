@@ -1,21 +1,23 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using static UnityEngine.EventSystems.EventTrigger;
 
 public class ProjectileController : MonoBehaviour
 {
-    [Header("References")]
+    [Header("Static References")]
     public GameObject ImpactVFX;
     public WeaponController WeaponController;
-    public AudioManager AudioManager;
-    [Tooltip("Private")]
-    private Rigidbody rb;
 
     [Header("General")]
     public float MaxLifeTime = 2f;
+
     [Tooltip("Private")]
     public int ProjectileVelocity = 250;
+
+    /*------------------------
+         *** PRIVATE ***
+    ------------------------*/
+    private Rigidbody rb;
 
     void Awake()
     {
@@ -39,13 +41,15 @@ public class ProjectileController : MonoBehaviour
         DestroyProjectile();
     }
 
+    // When the bullet collides with the enemy hitbox
     void OnCollisionEnter(Collision collision)
     {
         EnemyHitBox hitbox = collision.gameObject.GetComponent<EnemyHitBox>();
-        //Debug.Log("Hit object: " + collision.gameObject.name); // Print out hit object
+        Debug.Log("Hit object: " + collision.gameObject.name); // Print out hit object
 
         if (hitbox != null)
         {
+            // Call the function on the EnemyHitBox component
             hitbox.OnHit();
         }
 

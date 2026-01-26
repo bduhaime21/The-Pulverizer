@@ -22,15 +22,15 @@ public class AnimationManager : MonoBehaviour
     public WeaponOffset weaponOffset;
 
     [Header("Animation")]
-    public float aimWeightSpeed = 5f;
+    public float aimWeightSpeed = 8f;
     public float aimInterpSpeed = 2f;
 
 
     /*------------------------
          *** PRIVATE ***
     ------------------------*/
-
     private float targetWeight;
+    private float weaponTargetWeight;
     private InputManager inputManager;
     private Vector3 righthandTargetPos;
 
@@ -52,17 +52,23 @@ public class AnimationManager : MonoBehaviour
         // Smoothly set the right hand target position to the correct weapon offset position
         rightHandTarget.transform.localPosition = Vector3.MoveTowards(rightHandTarget.transform.localPosition, righthandTargetPos, aimInterpSpeed * Time.deltaTime);
 
+        // Smoothly blend out weapon rig weight
+        weaponAimMultiAimConstraint.weight = weaponTargetWeight;
+
         if (inputManager.player.Aim.inProgress)
         {
             targetWeight = 1.0f;
+            weaponTargetWeight = 0.0f;
             // Set righthand transform to aiming position and rotation
             righthandTargetPos = weaponOffset.righthandAimingPos;
 
             // Smoothly blend rig weight
             rightArmIK.weight = Mathf.Lerp(rightArmIK.weight, targetWeight, Time.deltaTime * aimWeightSpeed);
+
         }
         else {
             targetWeight = 0.7f;
+            weaponTargetWeight = 1.0f;
             // Set righthand transform to hipfire position and rotation
             righthandTargetPos = weaponOffset.righthandHipfirePos;
 

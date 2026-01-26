@@ -13,7 +13,6 @@ public class PlayerInventory : MonoBehaviour
     /*------------------------
          *** PRIVATE ***
     ------------------------*/
-
     private bool hasPrimaryGun = false;
     private bool hasSecondaryGun = false;
     private WeaponController currentWeaponController;

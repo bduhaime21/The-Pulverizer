@@ -23,7 +23,6 @@ public class PlayerMovement : MonoBehaviour
     /*------------------------
          *** PRIVATE ***
     ------------------------*/
-
     private CharacterController playerController;
 
     private float currentMoveX;
