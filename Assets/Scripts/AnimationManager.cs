@@ -22,7 +22,7 @@ public class AnimationManager : MonoBehaviour
     public WeaponOffset weaponOffset;
 
     [Header("Animation")]
-    public float aimWeightSpeed = 8f;
+    public float aimWeightSpeed = 10f;
     public float aimInterpSpeed = 2f;
 
 
@@ -63,7 +63,7 @@ public class AnimationManager : MonoBehaviour
             righthandTargetPos = weaponOffset.righthandAimingPos;
 
             // Smoothly blend rig weight
-            rightArmIK.weight = Mathf.Lerp(rightArmIK.weight, targetWeight, Time.deltaTime * aimWeightSpeed);
+            rightArmIK.weight = Mathf.Lerp(rightArmIK.weight, targetWeight, Time.deltaTime * 10f);
 
         }
         else {

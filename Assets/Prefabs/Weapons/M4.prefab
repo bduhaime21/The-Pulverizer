@@ -748,9 +748,11 @@ MonoBehaviour:
   MagazineSize: 32
   AmmoReserveSize: 380
   FireRate: 0.14
+  weaponDamage: 15
   ReloadTime: 1.5
   bulletSpeed: 5
   isRifle: 1
+  isSingleReload: 0
   BulletsPerBurst: 3
   BulletsPerSpread: 5
 --- !u!114 &414706556936889408
@@ -768,7 +770,7 @@ MonoBehaviour:
   weaponSocketPos: {x: 0.35000017, y: -0.03699995, z: 0.10200001}
   weaponSocketRot: {x: 0, y: -90, z: 270}
   righthandHipfirePos: {x: 0.168, y: -0.384, z: -0.011}
-  righthandAimingPos: {x: 0.0363, y: -0.268, z: -0.015}
+  righthandAimingPos: {x: 0.037, y: -0.266, z: -0.015}
   lefthandPos: {x: 0.1906, y: -0.1104, z: 0.0582}
   lefthandRot: {x: 0, y: 0, z: 183.56999}
   weaponRigOffset: {x: 0, y: 0, z: 0}

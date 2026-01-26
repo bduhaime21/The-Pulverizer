@@ -19,6 +19,7 @@ public class WeaponController : MonoBehaviour
     public int MagazineSize;                    // gun's magazine size + 1 for the chamber
     public int AmmoReserveSize;                 // ammo size in the ammo reserve
     public float FireRate;                      // how fast the gun can fire
+    public int weaponDamage;                    // how much damage the weapon does
     public float ReloadTime = 1.5f;             // how long it takes to reload
     public float bulletSpeed = 5f;              // How fast the bullet travels
     public bool isRifle = false;                // For which animation to play for the hands
@@ -36,6 +37,8 @@ public class WeaponController : MonoBehaviour
     private int CurrentAmmoReserve;      // amount in the ammo reserve
 
     private UserInterfaceManager HUD;    // REF for UI changes
+
+    private ProjectileController projectileCtrl;
 
     private bool IsReloading = false;    // if player reloading
     private bool AllowReset = true;      // if allowed to shoot again
@@ -130,10 +133,14 @@ public class WeaponController : MonoBehaviour
 
         if (CurrentShootingMode != FiringMode.Spread)
         {
-            // Spawn bullet (make sure bullet spawnpoints list is not empty on the weapon)
-            GameObject projectile = Instantiate(bulletPrefab, bulletSpawn[0].position, bulletSpawn[0].rotation);
             audioManager.Play("Fire");  // Play fire audio
-            projectile.transform.SetParent(null);   // Unparent object
+
+            // Spawn bullet (make sure bullet spawnpoints list is not empty on the weapon)
+            GameObject projectileObj = Instantiate(bulletPrefab, bulletSpawn[0].position, bulletSpawn[0].rotation);
+            projectileObj.transform.SetParent(null);   // Unparent object
+
+            projectileCtrl = projectileObj.GetComponent<ProjectileController>();
+            projectileCtrl.SetProjectileDamage(weaponDamage);
         }
         else
         {
@@ -142,8 +149,11 @@ public class WeaponController : MonoBehaviour
             for (int SpreadIndex = 0; SpreadIndex < bulletSpawn.Length - 1; SpreadIndex++)
             {
                 // Spawn bullet
-                GameObject projectile = Instantiate(bulletPrefab, bulletSpawn[SpreadIndex].position, bulletSpawn[SpreadIndex].rotation);
-                projectile.transform.SetParent(null);   // Unparent object
+                GameObject projectileObj = Instantiate(bulletPrefab, bulletSpawn[SpreadIndex].position, bulletSpawn[SpreadIndex].rotation);
+                projectileObj.transform.SetParent(null);   // Unparent object
+
+                projectileCtrl = projectileObj.GetComponent<ProjectileController>();
+                projectileCtrl.SetProjectileDamage(weaponDamage);
             }
         }
 

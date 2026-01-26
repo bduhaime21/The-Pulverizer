@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
@@ -6,13 +5,13 @@ public class ProjectileController : MonoBehaviour
 {
     [Header("Static References")]
     public GameObject ImpactVFX;
-    public WeaponController WeaponController;
 
     [Header("General")]
     public float MaxLifeTime = 2f;
 
     [Tooltip("Private")]
     public int ProjectileVelocity = 250;
+    private int projectileDamage;
 
     /*------------------------
          *** PRIVATE ***
@@ -50,7 +49,7 @@ public class ProjectileController : MonoBehaviour
         if (hitbox != null)
         {
             // Call the function on the EnemyHitBox component
-            hitbox.OnHit();
+            hitbox.OnHit(projectileDamage);
         }
 
         // Visual/impact effect
@@ -72,5 +71,10 @@ public class ProjectileController : MonoBehaviour
     void DestroyProjectile()
     {
         Destroy(gameObject);
+    }
+
+    public void SetProjectileDamage(int damage)
+    {
+        projectileDamage = damage;
     }
 }

@@ -658,9 +658,11 @@ MonoBehaviour:
   MagazineSize: 152
   AmmoReserveSize: 500
   FireRate: 0.1
+  weaponDamage: 20
   ReloadTime: 1.5
   bulletSpeed: 5
   isRifle: 1
+  isSingleReload: 0
   BulletsPerBurst: 3
   BulletsPerSpread: 5
 --- !u!114 &414706556936889408

@@ -1548,7 +1548,7 @@ PrefabInstance:
     - target: {fileID: 3448219590657942930, guid: ed7a4abe81a55f94f9d473f0d41c1fda, type: 3}
       propertyPath: currentWeapon
       value: 
-      objectReference: {fileID: 7682426179919888097, guid: 01b54e83292c7b74c978a9624c205e16, type: 3}
+      objectReference: {fileID: 7682426179919888097, guid: 43cb7d428b4f4954b9c6c779b7dbb462, type: 3}
     - target: {fileID: 3448219590657942930, guid: ed7a4abe81a55f94f9d473f0d41c1fda, type: 3}
       propertyPath: primaryWeapon
       value: 

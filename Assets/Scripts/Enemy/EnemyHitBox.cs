@@ -20,18 +20,25 @@ public class EnemyHitBox : MonoBehaviour
     }
 
     // When an object collides into this
-    public void OnHit()
+    public void OnHit(int damage)
     {
+        int rawDamage = damage;
+        int critDamage = enemy.critBonus;
+
         // If the type is a crit
         if (hitType == HitType.Crit)
         {
             // Call function on EnenmyController
-            enemy.TakeDamage(60, true); // true = headshot
+            enemy.TakeDamage(rawDamage + critDamage, true); // true = headshot
+
+            Debug.Log(rawDamage + critDamage);
         }
         else
         {
             // Call function on EnenmyController
-            enemy.TakeDamage(20, false); // false = body
+            enemy.TakeDamage(rawDamage, false); // false = body
+
+            Debug.Log(rawDamage);
         }
     }
 }

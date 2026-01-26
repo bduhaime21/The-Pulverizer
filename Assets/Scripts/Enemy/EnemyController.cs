@@ -12,8 +12,11 @@ public class EnemyController : MonoBehaviour
 
     [Header("General")]
     public int health = 100;
+    public int critBonus = 20;
     public int score;
+
     public NavMeshAgent Agent { get => selfAgent; }
+    public bool chaseTarget = true;
 
     /*------------------------
          *** PRIVATE ***
@@ -21,12 +24,10 @@ public class EnemyController : MonoBehaviour
     private GameObject player;
     private StateMachine stateMachine;
     private NavMeshAgent selfAgent;
+    private bool isDead;
 
     [SerializeField]
     private string currentState;
-
-    // Bool values
-    public bool chaseTarget = true;
 
     // Called before the first execution
     void Start()
@@ -38,6 +39,7 @@ public class EnemyController : MonoBehaviour
         player = GameObject.FindGameObjectWithTag("Player");
 
         score = 0;
+        isDead = false;
     }
 
     // Update is called once per frame
@@ -57,35 +59,39 @@ public class EnemyController : MonoBehaviour
     // Apply damage to object based on the part: Damage(int), crit?(Bool)
     public void TakeDamage(int damage, bool critImpact)
     {
-        health -= damage;
+        if (isDead == false)
+        {
+            health -= damage;
 
-        if (critImpact)
-        {
-            // Play audio
-            PlayAudio("Crit Impact"); // guaranteed to go through the singleton
-            
-            // Apply score
-            score =+ 50;
-            // Update score
-            UpdateScore(score);
-        }
-        else
-        {
-            PlayAudio("Normal Impact"); // guaranteed to go through the singleton
-            score = +20;
-            UpdateScore(score);
-        }
+            if (critImpact)
+            {
+                // Play audio
+                PlayAudio("Crit Impact"); // guaranteed to go through the singleton
 
-        // Only call Die() once, after audio triggers
-        if (health <= 0)
-        {
-            Die();
+                // Apply score
+                score = +50;
+                // Update score
+                UpdateScore(score);
+            }
+            else
+            {
+                PlayAudio("Normal Impact"); // guaranteed to go through the singleton
+                score = +20;
+                UpdateScore(score);
+            }
+
+            // Only call Die() once, after audio triggers
+            if (health <= 0)
+            {
+                Die();
+            }
         }
     }
 
     public void Die()
     {
         score = 0;
+        isDead = true;
 
         if (enemyPool != null)
         {
