@@ -5,7 +5,6 @@ using UnityEngine.SocialPlatforms.Impl;
 public class WaveManager : MonoBehaviour
 {
     [Header("References")]
-    public GameObject EnemyPrefab;
     public UserInterfaceManager UIManager;
     public EnemyPool EnemyPool;
 
@@ -78,6 +77,7 @@ public class WaveManager : MonoBehaviour
             // Update the enemy count
             TargetsAlive++;
             TargetsNeeded--;
+            UIManager.SetCurrentAliveHUD(TargetsAlive);
         }
     }
 
@@ -91,12 +91,15 @@ public class WaveManager : MonoBehaviour
         if (TargetsAlive > 0)
         {
             TargetsAlive--;
+            UIManager.SetCurrentAliveHUD(TargetsAlive);
 
             // After you kill an ememy, check if the targets spawned for that wave reaches 0
             if (TargetsNeeded == 0 && TargetsAlive == 0)
             {
                 // Update targets needed to spawn
                 TargetsNeeded = TargetsPerWave;
+                // Restart countdown
+                StartCountdown = TimeBeforeNextWave;
                 // Start a new wave
                 EndWave = false;
             }

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3699361386280317806}
   - component: {fileID: 4161427996504242727}
+  - component: {fileID: 3059992298015976325}
   m_Layer: 0
   m_Name: Wave Manager
   m_TagString: Untagged
@@ -44,10 +45,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2b60a226abfc7f489c078ddef428c84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  EnemyPrefab: {fileID: 9128371184253056815, guid: ca014e31a64ef4d4d8a6c5370564a502, type: 3}
-  HUDManager: {fileID: 0}
-  EnemyPool: {fileID: 0}
+  UIManager: {fileID: 0}
+  EnemyPool: {fileID: 3059992298015976325}
   SpawnPoints:
+  - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
@@ -56,3 +57,19 @@ MonoBehaviour:
   EndWave: 0
   TimeBeforeNextWave: 10
   StartCountdown: 2
+--- !u!114 &3059992298015976325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8083009289361908307}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7115557547e3cb4c8b541c58e902422, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPool
+  enemyPrefab: {fileID: 7851816523019212659, guid: 4c98732182d515d4f9674218cc3ec644, type: 3}
+  UIManager: {fileID: 0}
+  poolSize: 50
+  CurrentAlive: 0

@@ -1548,7 +1548,7 @@ PrefabInstance:
     - target: {fileID: 3448219590657942930, guid: ed7a4abe81a55f94f9d473f0d41c1fda, type: 3}
       propertyPath: currentWeapon
       value: 
-      objectReference: {fileID: 7682426179919888097, guid: 43cb7d428b4f4954b9c6c779b7dbb462, type: 3}
+      objectReference: {fileID: 7682426179919888097, guid: b98c7a764e2e61349a09c709ca5308a0, type: 3}
     - target: {fileID: 3448219590657942930, guid: ed7a4abe81a55f94f9d473f0d41c1fda, type: 3}
       propertyPath: primaryWeapon
       value: 
@@ -2692,7 +2692,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3874463539583408404, guid: 4c98732182d515d4f9674218cc3ec644, type: 3}
       propertyPath: chaseTarget
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4296481075314941234, guid: 4c98732182d515d4f9674218cc3ec644, type: 3}
       propertyPath: m_Layer

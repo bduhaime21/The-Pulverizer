@@ -44,7 +44,7 @@ public class ProjectileController : MonoBehaviour
     void OnCollisionEnter(Collision collision)
     {
         EnemyHitBox hitbox = collision.gameObject.GetComponent<EnemyHitBox>();
-        Debug.Log("Hit object: " + collision.gameObject.name); // Print out hit object
+        //Debug.Log("Hit object: " + collision.gameObject.name);    // Print out hit object
 
         if (hitbox != null)
         {

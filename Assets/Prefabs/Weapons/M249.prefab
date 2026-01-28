@@ -659,7 +659,7 @@ MonoBehaviour:
   AmmoReserveSize: 500
   FireRate: 0.1
   weaponDamage: 20
-  ReloadTime: 1.5
+  ReloadTime: 2.5
   bulletSpeed: 5
   isRifle: 1
   isSingleReload: 0

@@ -747,7 +747,7 @@ MonoBehaviour:
   CurrentShootingMode: 2
   MagazineSize: 36
   AmmoReserveSize: 360
-  FireRate: 0.9
+  FireRate: 0.08
   weaponDamage: 10
   ReloadTime: 1.5
   bulletSpeed: 5

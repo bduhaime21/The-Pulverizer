@@ -19,6 +19,7 @@ public class AudioManager : MonoBehaviour
             s.source.pitch = 1;
             s.source.loop = false;
             s.source.spatialBlend = 0f;
+            s.source.playOnAwake = false;
         }
     }
 

@@ -1,12 +1,9 @@
 using UnityEngine;
 using UnityEngine.AI;
-using static UnityEngine.Rendering.DebugUI;
 
 public class EnemyController : MonoBehaviour
 {
-    [Header("Static References")]
-    public AudioManager audioManager;
-    public Animator targetAnimator;
+    [Header("Needed References")]
     public WaveManager waveManager;
     public EnemyPool enemyPool;
 
@@ -21,9 +18,12 @@ public class EnemyController : MonoBehaviour
     /*------------------------
          *** PRIVATE ***
     ------------------------*/
+    private AudioManager audioManager;
+    private Animator targetAnimator;
     private GameObject player;
     private StateMachine stateMachine;
     private NavMeshAgent selfAgent;
+
     private bool isDead;
 
     [SerializeField]
@@ -34,6 +34,9 @@ public class EnemyController : MonoBehaviour
     {
         stateMachine = GetComponent<StateMachine>();
         selfAgent = GetComponent<NavMeshAgent>();
+        audioManager = GetComponent<AudioManager>();
+        targetAnimator = GetComponent<Animator>();
+
         stateMachine.Inititalize();
 
         player = GameObject.FindGameObjectWithTag("Player");
@@ -50,9 +53,13 @@ public class EnemyController : MonoBehaviour
             if (chaseTarget == true)
             {
                 selfAgent.SetDestination(player.transform.position);
+                targetAnimator.SetBool("Walk Forward", true);
             }
-            else
+            else 
+            {
                 selfAgent.SetDestination(this.transform.position);
+                targetAnimator.SetBool("Walk Forward", false);
+            }
         }
     }
 
@@ -92,6 +99,7 @@ public class EnemyController : MonoBehaviour
     {
         score = 0;
         isDead = true;
+        chaseTarget = false;
 
         if (enemyPool != null)
         {
@@ -103,7 +111,6 @@ public class EnemyController : MonoBehaviour
             waveManager.KilledEnemy();
         }
 
-        StopAgent();
         targetAnimator.SetTrigger("Die");
     }
 
@@ -117,7 +124,7 @@ public class EnemyController : MonoBehaviour
     {
         if (audioManager != null)
         {
-            audioManager.Play(soundName); // guaranteed to go through the singleton
+             audioManager.Play(soundName); // guaranteed to go through the singleton
         }
     }
 
@@ -127,10 +134,5 @@ public class EnemyController : MonoBehaviour
         {
             waveManager.UpdateScore(value);
         }
-    }
-
-    public void StopAgent()
-    {
-        selfAgent.SetDestination(this.transform.position);
     }
 }
