@@ -807,7 +807,7 @@ PrefabInstance:
     - target: {fileID: 3448219590657942930, guid: ed7a4abe81a55f94f9d473f0d41c1fda, type: 3}
       propertyPath: currentWeapon
       value: 
-      objectReference: {fileID: 7682426179919888097, guid: 43cb7d428b4f4954b9c6c779b7dbb462, type: 3}
+      objectReference: {fileID: 7682426179919888097, guid: 01b54e83292c7b74c978a9624c205e16, type: 3}
     - target: {fileID: 6136984916195377337, guid: ed7a4abe81a55f94f9d473f0d41c1fda, type: 3}
       propertyPath: m_Name
       value: FP Robot Soldier
@@ -10491,6 +10491,10 @@ PrefabInstance:
       propertyPath: UIManager
       value: 
       objectReference: {fileID: 718802029}
+    - target: {fileID: 4161427996504242727, guid: d810062c6b7dba442b17c7bca368c8c8, type: 3}
+      propertyPath: StartCountdown
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 4161427996504242727, guid: d810062c6b7dba442b17c7bca368c8c8, type: 3}
       propertyPath: 'SpawnPoints.Array.data[0]'
       value: 
@@ -29480,6 +29484,61 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c8c0cb1357da0e7409f6b46f58a79905, type: 3}
+--- !u!1 &1932913806
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1932913808}
+  - component: {fileID: 1932913807}
+  m_Layer: 5
+  m_Name: UIDocument
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &1932913807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1932913806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 6ad98e6e42e4a874abb43656de2099fa, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 9cd3ea986b0c5cb43a97d1c198f2dcf5, type: 3}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!4 &1932913808
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1932913806}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1933816187 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2314420984316199405, guid: cc894c3a9e615b747a7f155e4db32bd6, type: 3}
@@ -32898,7 +32957,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &2127712507
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33483,3 +33542,4 @@ SceneRoots:
   - {fileID: 718802027}
   - {fileID: 28034097}
   - {fileID: 2127712510}
+  - {fileID: 1932913808}
