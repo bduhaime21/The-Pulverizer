@@ -534,9 +534,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponSocketPos: {x: 0.16, y: -0.037, z: 0.102}
   weaponSocketRot: {x: 0, y: -90, z: 270}
-  righthandHipfirePos: {x: 0.218, y: -0.297, z: 0.101}
-  righthandAimingPos: {x: 0.037, y: -0.157, z: 0.078}
-  lefthandPos: {x: -0.01, y: -0.1, z: 0.01}
+  righthandHipfirePos: {x: 0.052, y: -0.203, z: 0.404}
+  righthandAimingPos: {x: -0.152, y: 0.068, z: 0.406}
+  lefthandPos: {x: 0.045, y: -0.419, z: -0.014}
   lefthandRot: {x: 0, y: 0, z: 180}
   weaponRigOffset: {x: 0, y: 0, z: 0}
 --- !u!114 &2966579407191250136

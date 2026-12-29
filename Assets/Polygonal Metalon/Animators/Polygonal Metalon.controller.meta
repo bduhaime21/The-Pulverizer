@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 5f7ca999be18c314f8f4a8a9ba0038ae
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 151383
+  packageName: Polygonal Alien Metalon
+  packageVersion: 1.1
+  assetPath: Assets/Polygonal Metalon/Animators/Polygonal Metalon.controller
+  uploadId: 751840

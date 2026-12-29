@@ -52,8 +52,11 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // Send to animator
-        targetAnimator.SetFloat("MoveX", currentMoveX);
-        targetAnimator.SetFloat("MoveY", currentMoveY);
+        if (targetAnimator != null)
+        {
+            targetAnimator.SetFloat("MoveX", currentMoveX);
+            targetAnimator.SetFloat("MoveY", currentMoveY);
+        }
 
         if (Input.GetKeyDown(KeyCode.Escape))
         {

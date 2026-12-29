@@ -15,5 +15,5 @@ EditorBuildSettings:
     path: Assets/Scenes/Scene_Cliffside.unity
     guid: 3d03b532d2a6e5e409c9fab504417d17
   m_configObjects:
+    com.unity.input.settings: {fileID: 11400000, guid: 02645616fb14f2844aa5bf9001bd7cb2, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  m_UseUCBPForAssetBundles: 0
