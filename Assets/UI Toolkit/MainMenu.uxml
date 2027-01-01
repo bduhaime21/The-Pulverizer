@@ -1,0 +1,13 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/MainMenuStyle.uss?fileID=7433441132597879392&amp;guid=fc6ab1081d714574c98eb405eab2dbb1&amp;type=3#MainMenuStyle"/>
+    <Style src="project://database/Assets/UI%20Toolkit/GameStyles.uss?fileID=7433441132597879392&amp;guid=5fbb2f71fea83f7408c24af66f703d97&amp;type=3#GameStyles"/>
+    <ui:VisualElement name="main-menu-root" style="flex-grow: 1; visibility: visible; background-color: rgb(0, 0, 0); aspect-ratio: 1.777778; display: flex;">
+        <ui:Label text="The Pulverizer&#10;" name="game-title-label" class="title" style="left: 4%; position: absolute; top: 25%; right: auto; bottom: auto; transform-origin: center;"/>
+        <ui:GroupBox style="position: absolute; top: 40%; left: 6%; align-items: flex-start; justify-content: flex-start; align-self: auto; align-content: auto; width: 420px; height: 218px; flex-basis: auto; flex-grow: 0;">
+            <ui:Button text="LOCAL" name="button-local" class="button menuButton" style="align-self: auto; align-items: flex-start;"/>
+            <ui:Button text="ONLINE" name="button-online" class="button menuButton" style="position: relative; left: 0%; top: 0%; align-self: auto; align-items: flex-start;"/>
+            <ui:Button text="SETTINGS" name="button-settings" class="button menuButton" style="position: relative; left: 0%; top: 20%; align-self: auto; align-items: flex-start;"/>
+            <ui:Button text="QUIT" name="button-quit" class="button menuButton" style="position: relative; left: 0%; top: 20%; align-self: auto; align-items: flex-start;"/>
+        </ui:GroupBox>
+    </ui:VisualElement>
+</ui:UXML>

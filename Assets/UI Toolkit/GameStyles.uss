@@ -1,0 +1,15 @@
+VisualElement {
+    flex-grow: 1;
+    -unity-background-scale-mode: stretch-to-fill;
+    background-size: auto auto;
+    align-items: auto;
+    align-content: auto;
+}
+
+.hidden {
+    display: none;
+}
+
+.visualElement {
+    background-color: rgb(0, 0, 0);
+}

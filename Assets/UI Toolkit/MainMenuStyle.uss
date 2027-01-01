@@ -6,13 +6,42 @@
     color: rgb(255, 255, 255);
 }
 
-.button {
-    font-size: 20px;
-    width: 220px;
-    height: 60px;
+.menuButton {
+    font-size: 48px;
     -unity-text-align: middle-center;
-    border-top-left-radius: 10px;
+    border-top-left-radius: 0;
     border-top-right-radius: 10px;
     border-bottom-right-radius: 10px;
-    border-bottom-left-radius: 10px;
+    border-bottom-left-radius: 0;
+    -unity-font-definition: url("project://database/Assets/Fonts/Rajdhani-Regular.ttf?fileID=12800000&guid=213006d35f1474f44a183a729d39a086&type=3#Rajdhani-Regular");
+    height: 60px;
+    border-left-color: rgb(111, 111, 111);
+    border-right-color: rgb(111, 111, 111);
+    border-top-color: rgb(111, 111, 111);
+    border-bottom-color: rgb(111, 111, 111);
+    border-top-width: 4px;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    border-left-width: 4px;
+    -unity-font-style: normal;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    position: relative;
+}
+
+.title {
+    color: rgb(255, 255, 255);
+    align-items: auto;
+    align-content: flex-end;
+    align-self: flex-start;
+    font-size: 90px;
+    -unity-text-align: middle-left;
+    -unity-font-definition: url("project://database/Assets/Fonts/Iceberg-Regular.ttf?fileID=12800000&guid=413c0c1c0e662ff4286e1a4101ab3e26&type=3#Iceberg-Regular");
+    transform-origin: left bottom;
+    -unity-font-style: normal;
+    word-spacing: 8px;
+    letter-spacing: 10px;
+    text-overflow: clip;
+    white-space: normal;
 }

@@ -11,17 +11,17 @@ public class MainMenuEvents : MonoBehaviour
     {
         document = GetComponent<UIDocument>();
 
-        button = document.rootVisualElement.Q("btn_start") as Button;
-        button.RegisterCallback<ClickEvent>(OnPlayGameClick);
+        button = document.rootVisualElement.Q("button-local") as Button;
+        button.RegisterCallback<ClickEvent>(OnLocalClick);
     }
 
     private void OnDisable()
     {
-        button.UnregisterCallback<ClickEvent>(OnPlayGameClick);
+        button.UnregisterCallback<ClickEvent>(OnLocalClick);
     }
 
-    private void OnPlayGameClick(ClickEvent evt)
+    private void OnLocalClick(ClickEvent evt)
     {
-        Debug.Log("Start game button clicked");
+        Debug.Log("Local game button clicked");
     }
 }
