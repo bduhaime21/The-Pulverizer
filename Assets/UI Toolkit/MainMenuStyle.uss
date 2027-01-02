@@ -24,10 +24,10 @@
     border-bottom-width: 4px;
     border-left-width: 4px;
     -unity-font-style: normal;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    position: relative;
+    transition-property: all, all;
+    transition-duration: 0s, 0.2s;
+    transition-timing-function: ease, ease-in-out;
+    transition-delay: 0s, 0s;
 }
 
 .title {
@@ -44,4 +44,9 @@
     letter-spacing: 10px;
     text-overflow: clip;
     white-space: normal;
+}
+
+.menuButton:hover {
+    border-left-width: 8px;
+    border-left-color: rgb(63, 219, 233);
 }

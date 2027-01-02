@@ -3,12 +3,16 @@
   "WorkspaceRootPath": "E:\\Unity\\Projects\\The Pulverizer\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{C0795711-593F-1818-EAC1-B9376AA3C67A}|Assembly-CSharp.csproj|e:\\unity\\projects\\the pulverizer\\assets\\scripts\\mainmenuevents.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C0795711-593F-1818-EAC1-B9376AA3C67A}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\mainmenuevents.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C0795711-593F-1818-EAC1-B9376AA3C67A}|Assembly-CSharp.csproj|e:\\unity\\projects\\the pulverizer\\assets\\ui toolkit\\gamestyles.uss||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{C0795711-593F-1818-EAC1-B9376AA3C67A}|Assembly-CSharp.csproj|solutionrelative:assets\\ui toolkit\\gamestyles.uss||{3B902123-F8A7-4915-9F01-361F908088D0}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{C0795711-593F-1818-EAC1-B9376AA3C67A}|Assembly-CSharp.csproj|e:\\unity\\projects\\the pulverizer\\assets\\ui toolkit\\mainmenustyle.uss||{3B902123-F8A7-4915-9F01-361F908088D0}",
       "RelativeMoniker": "D:0:0:{C0795711-593F-1818-EAC1-B9376AA3C67A}|Assembly-CSharp.csproj|solutionrelative:assets\\ui toolkit\\mainmenustyle.uss||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C0795711-593F-1818-EAC1-B9376AA3C67A}|Assembly-CSharp.csproj|E:\\Unity\\Projects\\The Pulverizer\\assets\\scripts\\mainmenuevents.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C0795711-593F-1818-EAC1-B9376AA3C67A}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\mainmenuevents.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -31,6 +35,19 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "GameStyles.uss",
+              "DocumentMoniker": "E:\\Unity\\Projects\\The Pulverizer\\Assets\\UI Toolkit\\GameStyles.uss",
+              "RelativeDocumentMoniker": "Assets\\UI Toolkit\\GameStyles.uss",
+              "ToolTip": "E:\\Unity\\Projects\\The Pulverizer\\Assets\\UI Toolkit\\GameStyles.uss",
+              "RelativeToolTip": "Assets\\UI Toolkit\\GameStyles.uss",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2027-01-01T22:22:46.305Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "MainMenuEvents.cs",
               "DocumentMoniker": "E:\\Unity\\Projects\\The Pulverizer\\Assets\\Scripts\\MainMenuEvents.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\MainMenuEvents.cs",
@@ -38,8 +55,7 @@
               "RelativeToolTip": "Assets\\Scripts\\MainMenuEvents.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAABIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-31T12:49:50.782Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-31T12:49:50.782Z"
             },
             {
               "$type": "Document",
